@@ -2132,6 +2132,95 @@
   }
 
 </style>
+
+<style id="meddeck-ui-v2">
+  /* ===== UI v2 ===== */
+  .tabs.no-print { position: sticky; top: 8px; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .tabs.no-print::-webkit-scrollbar { display: none; }
+  .tabs .tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; scroll-snap-align: center; flex: 1 0 auto; }
+  .tabs .tab .tab-ic { font-size: 14px; line-height: 1; filter: saturate(.85); }
+  .tabs .tab.active .tab-ic { filter: none; }
+  @media (max-width: 700px) {
+    .tabs .tab { padding-left: 12px; padding-right: 12px; }
+    .tabs .tab .tab-tx { font-size: 10px; }
+  }
+
+  /* Pílula de sincronização no cabeçalho */
+  .sync-pill { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid var(--line, #2a2d35); background: var(--bg-2, #16181d); color: var(--txt-3, #9aa0aa);
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all .2s; }
+  .sync-pill:hover { border-color: var(--cyan); color: var(--txt); }
+  .sync-pill .sp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--txt-4, #6b7280); box-shadow: 0 0 0 3px rgba(255,255,255,0.04); }
+  .sync-pill[data-st="synced"] .sp-dot { background: var(--vital, #00e896); box-shadow: 0 0 10px var(--vital, #00e896); }
+  .sync-pill[data-st="syncing"] .sp-dot { background: var(--warn, #ffb800); animation: spPulse 1s infinite; }
+  .sync-pill[data-st="error"] { border-color: rgba(255,45,85,.45); color: var(--pulse, #ff2d55); }
+  .sync-pill[data-st="error"] .sp-dot { background: var(--pulse, #ff2d55); }
+  @keyframes spPulse { 50% { opacity: .3; } }
+  @media (max-width: 560px) { .sync-pill .sp-txt { display: none; } .sync-pill { padding: 0 11px; } }
+
+  /* Toasts */
+  #toast-wrap { position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 100000; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; width: max-content; max-width: 92vw; }
+  .toast { pointer-events: auto; padding: 11px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 600; color: var(--txt, #e8eaed);
+    background: var(--bg-3, #22252c); border: 1px solid var(--line, #2a2d35); box-shadow: 0 12px 40px rgba(0,0,0,.45);
+    opacity: 0; transform: translateY(10px) scale(.98); transition: all .25s ease; max-width: 92vw; }
+  .toast.show { opacity: 1; transform: none; }
+  .toast-ok { border-color: var(--vital, #00e896); }
+  .toast-err { border-color: var(--pulse, #ff2d55); color: #ffd7df; }
+
+  /* Scores: grupos de opção única */
+  .score-grp { font-family: var(--font-mono); font-size: 9.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--cyan); margin: 12px 0 4px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .score-grp:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+  .score-radio input[type="checkbox"] { border-radius: 50% !important; }
+  .score-item input.score-num { width: 62px; padding: 5px 8px; text-align: center; font-family: var(--font-mono); font-weight: 700;
+    background: var(--bg); color: var(--txt); border: 1px solid var(--line); border-radius: 7px; }
+  .btn-limpar-calc { margin-top: 8px; width: 100%; padding: 6px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    background: transparent; border: 1px solid var(--line-2, var(--line)); border-radius: 6px; color: var(--txt-3); cursor: pointer; }
+  .btn-limpar-calc:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* Internação */
+  #section-internacao .ef-group { background: var(--bg-1); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  #section-internacao .ef-label { font-size: 10.5px; letter-spacing: 1.6px; color: var(--cyan); margin-bottom: 10px; }
+  .int-modelos-box { margin: 12px 0 16px; padding: 14px; border-radius: 14px; border: 1px solid rgba(0,232,150,.35);
+    background: linear-gradient(180deg, rgba(0,232,150,.07), rgba(0,232,150,.02)); }
+  .int-modelos-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .int-modelos-title { font-family: var(--font-mono); font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--vital); }
+  .int-btn-save { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--vital); background: rgba(0,232,150,.14); color: var(--vital);
+    font-weight: 700; font-size: 12.5px; cursor: pointer; transition: all .2s; }
+  .int-btn-save:hover { background: rgba(0,232,150,.24); }
+  #int-modelos-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .int-modelo { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: 11px; background: var(--bg-2); overflow: hidden; }
+  .int-modelo.on { border-color: var(--vital); box-shadow: 0 0 0 2px rgba(0,232,150,.18); }
+  .int-modelo .im-load { background: none; border: none; color: var(--txt); font-weight: 700; font-size: 13px; padding: 9px 12px; cursor: pointer; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .int-modelo .im-load:hover { color: var(--vital); }
+  .int-modelo .im-ico { background: none; border: none; border-left: 1px solid var(--line); color: var(--txt-3); padding: 0 10px; cursor: pointer; font-size: 13px; }
+  .int-modelo .im-ico:hover { color: var(--cyan); background: var(--bg-3); }
+  .int-modelo .im-del:hover { color: var(--pulse); }
+  .int-modelos-empty { font-size: 12px; color: var(--txt-3); padding: 4px 2px; }
+  .int-modelos-hint { font-size: 10.5px; color: var(--txt-4, #6b7280); margin-top: 10px; line-height: 1.45; }
+  #section-internacao { padding-bottom: 96px; }
+  .int-actionbar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: min(1140px, calc(100% - 24px)); z-index: 60; display: none; gap: 8px; padding: 10px;
+    border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-1) 88%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+  body.sec-internacao .int-actionbar { display: flex; }
+  .int-actionbar .btn-secondary { white-space: nowrap; }
+  @media (max-width: 560px) {
+    #section-internacao div[style*="grid-template-columns:1fr 1fr"] { grid-template-columns: 1fr !important; }
+    #section-internacao div[style*="grid-column:span 2"] { grid-column: auto !important; }
+    .int-actionbar { flex-wrap: wrap; } .int-actionbar .btn-primary { flex-basis: 100% !important; }
+    .int-actionbar .btn-secondary { flex: 1; }
+    #section-internacao { padding-bottom: 140px; }
+    #toast-wrap { bottom: 140px; }
+  }
+
+  /* Toques maiores no celular */
+  @media (max-width: 560px) {
+    .copy-btn, .btn-primary, .btn-secondary, .mini-btn { min-height: 40px; }
+    .card-header { padding-top: 14px; padding-bottom: 14px; }
+  }
+  @media print { .sync-pill, #toast-wrap, .int-actionbar { display: none !important; } }
+</style>
 </head>
 <body>
 <div class="container">
@@ -2145,6 +2234,7 @@
     </div>
   </div>
   <div class="header-actions">
+    <button class="sync-pill" id="sync-pill" onclick="syncFromCloud()" title="Sincronizar agora"><span class="sp-dot"></span><span class="sp-txt">nuvem</span></button>
     <button class="icon-btn" onclick="abrirMedSearch()" title="Buscar medicação / posologia">🔎</button>
     <button class="icon-btn" id="install-btn" onclick="installPWA()" title="Instalar app" style="display:none;">📲</button>
     <button class="icon-btn" onclick="document.getElementById('import-file').click()" title="Importar JSON">↓</button>
@@ -2162,15 +2252,15 @@
 </div>
 
 <div class="tabs no-print">
-  <button class="tab active" data-section="minhas" onclick="setSection('minhas')">Minhas</button>
-  <button class="tab" data-section="prescricoes" onclick="setSection('prescricoes')">Prescrições</button>
-  <button class="tab" data-section="ped" onclick="setSection('ped')">Pediatria</button>
-  <button class="tab" data-section="editor" onclick="setSection('editor')">Editor</button>
-  <button class="tab" data-section="atestado" onclick="setSection('atestado')">Atestado</button>
-  <button class="tab" data-section="calc" onclick="setSection('calc')">Calc</button>
-  <button class="tab" data-section="scores" onclick="setSection('scores')">Scores</button>
-  <button class="tab" data-section="hist" onclick="setSection('hist')">Hist</button>
-  <button class="tab" data-section="internacao" onclick="setSection('internacao')">Internação</button>
+  <button class="tab active" data-section="minhas" onclick="setSection('minhas')"><span class="tab-ic">📌</span><span class="tab-tx">Minhas</span></button>
+  <button class="tab" data-section="prescricoes" onclick="setSection('prescricoes')"><span class="tab-ic">💊</span><span class="tab-tx">Prescrições</span></button>
+  <button class="tab" data-section="ped" onclick="setSection('ped')"><span class="tab-ic">👶</span><span class="tab-tx">Pediatria</span></button>
+  <button class="tab" data-section="editor" onclick="setSection('editor')"><span class="tab-ic">✏️</span><span class="tab-tx">Editor</span></button>
+  <button class="tab" data-section="atestado" onclick="setSection('atestado')"><span class="tab-ic">📄</span><span class="tab-tx">Atestado</span></button>
+  <button class="tab" data-section="calc" onclick="setSection('calc')"><span class="tab-ic">🧮</span><span class="tab-tx">Calc</span></button>
+  <button class="tab" data-section="scores" onclick="setSection('scores')"><span class="tab-ic">📊</span><span class="tab-tx">Scores</span></button>
+  <button class="tab" data-section="hist" onclick="setSection('hist')"><span class="tab-ic">🕘</span><span class="tab-tx">Hist</span></button>
+  <button class="tab" data-section="internacao" onclick="setSection('internacao')"><span class="tab-ic">🏥</span><span class="tab-tx">Internação</span></button>
 </div>
 
 <!-- =================== MODAL BUSCA DE MEDICAÇÕES =================== -->
@@ -2817,6 +2907,7 @@ RETORNO SE NECESSARIO
       <div class="field-row">
         <div class="field"><label>FiO₂ (%)</label><input type="number" id="g-fio2" oninput="calcGaso()" placeholder="21"></div>
         <div class="field"><label>Na⁺ (mEq/L)</label><input type="number" id="g-na" oninput="calcGaso()" placeholder="140"></div>
+        <div class="field"><label>Cl⁻ (mEq/L)</label><input type="number" id="g-cl" oninput="calcGaso()" placeholder="104"></div>
       </div>
       <div class="result" id="g-result">Preencha os campos</div>
     </div>
@@ -3040,6 +3131,16 @@ RETORNO SE NECESSARIO
   <div class="panel">
     <h2>🏥 GERADOR DE PRESCRIÇÃO HOSPITALAR</h2>
     <div class="desc">Tudo editável. Edite valores antes de imprimir.</div>
+
+    <!-- MODELOS DE PRESCRIÇÃO (salvos na nuvem) -->
+    <div class="int-modelos-box">
+      <div class="int-modelos-head">
+        <span class="int-modelos-title">⭐ Meus modelos de prescrição</span>
+        <button type="button" class="int-btn-save" onclick="salvarModeloInternacao()">💾 Salvar atual como modelo</button>
+      </div>
+      <div id="int-modelos-list"></div>
+      <div class="int-modelos-hint">O modelo guarda dieta, hidratação, medicações, ATBs, insulina, cuidados, exames e itens extras — não guarda os dados do paciente. Fica disponível em todos os seus PCs.</div>
+    </div>
 
     <!-- PERFIL DE CABEÇALHO -->
     <div style="display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap;">
@@ -3279,9 +3380,10 @@ RETORNO SE NECESSARIO
       <div id="int-salvos-extra"></div>
     </div>
 
-    <div style="display:flex;gap:8px;margin-top:16px;">
-      <button type="button" class="btn-primary" style="flex:2;" onclick="printInternacao()">🖨️ Imprimir Prescrição</button>
-      <button type="button" class="btn-secondary" onclick="limparInternacao()">Limpar</button>
+    <div class="int-actionbar">
+      <button type="button" class="btn-primary" style="flex:2;" onclick="printInternacao()">🖨️ Imprimir prescrição</button>
+      <button type="button" class="btn-secondary" onclick="salvarModeloInternacao()">💾 Salvar modelo</button>
+      <button type="button" class="btn-secondary" onclick="if(confirm('Limpar toda a prescrição?'))limparInternacao()">Limpar</button>
     </div>
   </div>
 </div>
@@ -3289,6 +3391,25 @@ RETORNO SE NECESSARIO
 
 <!-- ÁREA DE IMPRESSÃO -->
 <div id="print-area"></div>
+
+<!-- TOASTS -->
+<div id="toast-wrap" class="no-print" aria-live="polite"></div>
+
+<!-- MODAL DE TEXTO (nome de modelo etc.) -->
+<div id="ask-modal" class="pm-overlay" style="display:none;" onclick="if(event.target===this)askFechar(null)">
+  <div class="pm-box" style="max-width:440px;">
+    <div class="pm-head"><span id="ask-title">Nome</span><button class="pm-x" onclick="askFechar(null)">✕</button></div>
+    <div class="pm-body">
+      <label class="pm-lbl" id="ask-label">Nome</label>
+      <input id="ask-input" class="pm-inp" type="text" autocomplete="off" onkeydown="if(event.key==='Enter'){askFechar(this.value);}if(event.key==='Escape'){askFechar(null);}">
+      <div id="ask-extra" style="font-size:12px;color:var(--txt-3);line-height:1.5;"></div>
+    </div>
+    <div class="pm-foot">
+      <button class="pm-btn pm-ghost" onclick="askFechar(null)">Cancelar</button>
+      <button class="pm-btn pm-go" id="ask-ok" onclick="askFechar(document.getElementById('ask-input').value)">Salvar</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // =================== PRESCRIÇÕES (baseadas no PDF de referência) ===================
@@ -4125,6 +4246,7 @@ const MINHAS = [
 ];
 
 // =================== ESTADO ===================
+var MINHAS_IDS = {}; MINHAS.forEach(function(m) { MINHAS_IDS[m.id] = 1; });
 const STATE = {
   activeCat: 'Todas',
   activeCatMinhas: 'TODAS',
@@ -4137,7 +4259,7 @@ const STATE = {
 };
 
 const CATS = ['Todas', '⭐ Favoritos', ...Array.from(new Set(DATA.map(d => d.cat)))];
-var _minhasExtras = JSON.parse(localStorage.getItem('plantao_minhas_extra') || '[]');
+var _minhasExtras = []; try { _minhasExtras = JSON.parse(localStorage.getItem('plantao_minhas_extra') || '[]'); } catch(e) {}
 const CATS_MINHAS_BASE = ['TODAS', ...Array.from(new Set(MINHAS.concat(_minhasExtras).map(d => d.cat)))];
 var CATS_MINHAS = CATS_MINHAS_BASE;
 
@@ -4151,9 +4273,11 @@ function toggleTheme() {
 // =================== SEÇÕES ===================
 function setSection(s) {
   STATE.section = s;
+  document.body.className = document.body.className.replace(/\bsec-\S+/g, '').trim() + ' sec-' + s;
   document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
   document.getElementById('section-' + s).classList.add('active');
   document.querySelectorAll('.tab').forEach(el => el.classList.toggle('active', el.dataset.section === s));
+  var at = document.querySelector('.tab.active'); if (at && at.scrollIntoView) try { at.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch(e) {}
   if (s === 'hist') renderHist();
   if (s === 'scores') renderScores();
   if (s === 'calc') setTimeout(initCalcLimparBtns, 100);
@@ -4286,6 +4410,7 @@ function buildCatsMinhas() {
   });
   initDrag(el, CATS_MINHAS, function(arr) {
     localStorage.setItem('plantao_cats_minhas_order', JSON.stringify(arr));
+    buildCatsMinhas();
   });
 }
 
@@ -4303,7 +4428,7 @@ function renderMinhas() {
   }
   if (q) {
     filtered = filtered.filter(d => {
-      const hay = (d.title + ' ' + d.cat + ' ' + d.rx).toLowerCase();
+      const hay = (d.title + ' ' + d.cat + ' ' + (Array.isArray(d.rx) ? d.rx.map(r => r.n + ' ' + r.p).join(' ') : (d.rx || ''))).toLowerCase();
       return hay.includes(q);
     });
   }
@@ -4324,12 +4449,12 @@ function renderMinhas() {
 
     const card = document.createElement('div');
     card.className = 'card';
-    const isExtra = item.id.startsWith('c_') || item.id.startsWith('cm_');
+    const isExtra = !MINHAS_IDS[item.id];
     card.innerHTML = `
       <div class="card-header" onclick="toggleMinhas('${item.id}')">
         <div class="card-title-wrap">
-          <span class="card-title">${item.emoji ? item.emoji + ' ' : ''}${item.title}</span>
-          <span class="card-tag tag-vo">${item.cat}</span>
+          <span class="card-title">${item.emoji ? escapeHtml(item.emoji) + ' ' : ''}${escapeHtml(item.title)}</span>
+          <span class="card-tag tag-vo">${escapeHtml(item.cat)}</span>
           ${item._owner ? `<span class="card-tag" style="background:var(--vital-glow);color:var(--vital);border-color:var(--vital);">👤 própria</span>` : ''}
         </div>
         <div class="header-right">
@@ -4351,7 +4476,7 @@ function renderMinhas() {
           <textarea id="edit-tmp-txt-${item.id}" style="width:100%;min-height:120px;padding:10px;font-family:ui-monospace,Consolas,Monaco,monospace;font-size:12px;line-height:1.6;background:var(--bg-2);color:var(--txt);border:1px solid var(--warn);border-radius:8px;resize:vertical;"></textarea>
           <div style="display:flex;gap:6px;margin-top:6px;">
             <button class="copy-btn" style="flex:1;background:var(--vital-dim);border-color:var(--vital);" onclick="copiarEditado('${item.id}', this)">Copiar</button>
-            <button class="copy-btn" style="flex:1;" onclick="imprimirEditado('${item.id}', '${item.title}')">Imprimir</button>
+            <button class="copy-btn" style="flex:1;" onclick="imprimirEditado('${item.id}')">Imprimir</button>
             <button class="copy-btn" style="flex:1;background:var(--bg-3);border-color:var(--line);" onclick="fecharEdicaoTemp('${item.id}')">x Fechar</button>
           </div>
           <button class="copy-btn" style="width:100%;margin-top:6px;background:rgba(0,232,150,0.1);border-color:var(--vital);color:var(--vital);" onclick="salvarEditadoEmMinhas('${item.id}')">💾 Salvar como nova em Minhas</button>
@@ -4364,7 +4489,7 @@ function renderMinhas() {
             oninput="calcDoseMinhas('${item.id}')">
           <span style="font-family:var(--font-mono);font-size:9px;color:var(--txt-3);">Digite para calcular doses</span>
         </div>` : ''}
-        <div id="${rxId}" class="rx-item" style="white-space:pre-line;font-family:ui-monospace,Consolas,Monaco,monospace;font-size:12.5px;line-height:1.6;">${getRxForItem(item)}</div>
+        <div id="${rxId}" class="rx-item" style="white-space:pre-line;font-family:ui-monospace,Consolas,Monaco,monospace;font-size:12.5px;line-height:1.6;">${escapeHtml(getRxForItem(item))}</div>
       </div>
     `;
     el.appendChild(card);
@@ -4667,20 +4792,21 @@ const SCORES = [
     id: 'cha2ds2',
     title: 'CHA₂DS₂-VASc',
     desc: 'Risco de AVC em FA. Anticoagular se ≥2 (homens) ou ≥3 (mulheres)',
+    groups: { idade: 'Idade (marque uma)' },
     items: [
       { label: 'ICC', pts: 1 },
       { label: 'HAS', pts: 1 },
-      { label: 'Idade ≥75 anos', pts: 2 },
       { label: 'DM', pts: 1 },
-      { label: 'AVC/AIT prévio', pts: 2 },
-      { label: 'Doença vascular', pts: 1 },
-      { label: 'Idade 65-74 anos', pts: 1 },
-      { label: 'Sexo feminino', pts: 1 }
+      { label: 'AVC/AIT/tromboembolismo prévio', pts: 2 },
+      { label: 'Doença vascular (IAM, DAP, placa aórtica)', pts: 1 },
+      { label: 'Sexo feminino', pts: 1 },
+      { label: 'Idade 65-74 anos', pts: 1, g: 'idade' },
+      { label: 'Idade ≥75 anos', pts: 2, g: 'idade' }
     ],
     interpret: (s) => {
       if (s === 0) return { txt: 'Sem indicação de anticoagulação', cls: '' };
-      if (s === 1) return { txt: 'Considerar anticoagulação (preferir em homens)', cls: 'result-warn' };
-      return { txt: 'Anticoagulação indicada', cls: 'result-danger' };
+      if (s === 1) return { txt: 'Considerar anticoagulação (se o ponto não for só sexo feminino)', cls: 'result-warn' };
+      return { txt: 'Anticoagulação indicada (se ≥3 em mulher / ≥2 em homem)', cls: 'result-danger' };
     }
   },
   {
@@ -4761,25 +4887,32 @@ const SCORES = [
   {
     id: 'news2',
     title: 'NEWS2',
-    desc: 'Detecção precoce de deterioração clínica',
+    desc: 'Detecção precoce de deterioração clínica (escala SpO₂ 1). Marque uma faixa por parâmetro; parâmetro normal = não marcar.',
+    groups: { fr: 'Frequência respiratória', sat: 'SpO₂', o2: 'Oxigênio', pas: 'PA sistólica', fc: 'Frequência cardíaca', cons: 'Consciência', tax: 'Temperatura' },
     items: [
-      { label: 'FR 21-24 ou 9-11', pts: 2 },
-      { label: 'FR ≥25 ou ≤8', pts: 3 },
-      { label: 'SatO₂ 92-93%', pts: 2 },
-      { label: 'SatO₂ ≤91%', pts: 3 },
-      { label: 'Em uso de O₂ suplementar', pts: 2 },
-      { label: 'PAS 91-100 ou 220+', pts: 2 },
-      { label: 'PAS ≤90', pts: 3 },
-      { label: 'FC 91-110 ou 41-50', pts: 1 },
-      { label: 'FC ≥131 ou ≤40', pts: 3 },
-      { label: 'Confuso/sonolento', pts: 3 },
-      { label: 'Tax <36 ou >38°C', pts: 1 },
-      { label: 'Tax ≥39°C', pts: 2 }
+      { label: 'FR 9-11', pts: 1, g: 'fr' },
+      { label: 'FR 21-24', pts: 2, g: 'fr' },
+      { label: 'FR ≤8 ou ≥25', pts: 3, g: 'fr' },
+      { label: 'SpO₂ 94-95%', pts: 1, g: 'sat' },
+      { label: 'SpO₂ 92-93%', pts: 2, g: 'sat' },
+      { label: 'SpO₂ ≤91%', pts: 3, g: 'sat' },
+      { label: 'Em uso de O₂ suplementar', pts: 2, g: 'o2' },
+      { label: 'PAS 101-110', pts: 1, g: 'pas' },
+      { label: 'PAS 91-100', pts: 2, g: 'pas' },
+      { label: 'PAS ≤90 ou ≥220', pts: 3, g: 'pas' },
+      { label: 'FC 41-50 ou 91-110', pts: 1, g: 'fc' },
+      { label: 'FC 111-130', pts: 2, g: 'fc' },
+      { label: 'FC ≤40 ou ≥131', pts: 3, g: 'fc' },
+      { label: 'Confusão nova / V / P / U', pts: 3, g: 'cons' },
+      { label: 'T 35,1-36,0 ou 38,1-39,0°C', pts: 1, g: 'tax' },
+      { label: 'T ≥39,1°C', pts: 2, g: 'tax' },
+      { label: 'T ≤35,0°C', pts: 3, g: 'tax' }
     ],
-    interpret: (s) => {
-      if (s < 5) return { txt: 'Baixo risco', cls: '' };
-      if (s < 7) return { txt: 'Médio risco — avaliação urgente', cls: 'result-warn' };
-      return { txt: 'Alto risco — emergência clínica, UTI', cls: 'result-danger' };
+    interpret: (s, ctx) => {
+      if (s >= 7) return { txt: 'Alto risco — resposta de emergência, considerar UTI', cls: 'result-danger' };
+      if (s >= 5) return { txt: 'Médio risco — avaliação médica urgente', cls: 'result-warn' };
+      if (ctx && ctx.maxItem >= 3) return { txt: 'Parâmetro isolado = 3 — avaliação médica urgente', cls: 'result-warn' };
+      return { txt: 'Baixo risco', cls: '' };
     }
   },
   {
@@ -4801,27 +4934,31 @@ const SCORES = [
   },
   {
     id: 'glasgow',
-    title: 'Glasgow (resumo)',
-    desc: 'Marque os melhores. AVO + RV + RM. Mín 3, máx 15',
+    title: 'Glasgow',
+    desc: 'Marque a melhor resposta de cada componente. Componente não marcado conta como 1 (mín 3, máx 15)',
+    fill: true,
+    groups: { o: 'Abertura ocular', v: 'Resposta verbal', m: 'Resposta motora' },
     items: [
-      { label: 'Abre olhos espontaneamente (+4)', pts: 4 },
-      { label: 'Abre olhos ao chamado (+3)', pts: 3 },
-      { label: 'Abre olhos à dor (+2)', pts: 2 },
-      { label: 'Resposta verbal orientada (+5)', pts: 5 },
-      { label: 'Resposta verbal confusa (+4)', pts: 4 },
-      { label: 'Palavras inapropriadas (+3)', pts: 3 },
-      { label: 'Sons incompreensíveis (+2)', pts: 2 },
-      { label: 'Obedece comandos (+6)', pts: 6 },
-      { label: 'Localiza dor (+5)', pts: 5 },
-      { label: 'Retirada à dor (+4)', pts: 4 },
-      { label: 'Flexão anormal/decorticação (+3)', pts: 3 },
-      { label: 'Extensão anormal/descerebração (+2)', pts: 2 }
+      { label: 'Espontânea', pts: 4, g: 'o' },
+      { label: 'Ao chamado', pts: 3, g: 'o' },
+      { label: 'À dor / pressão', pts: 2, g: 'o' },
+      { label: 'Nenhuma', pts: 1, g: 'o' },
+      { label: 'Orientada', pts: 5, g: 'v' },
+      { label: 'Confusa', pts: 4, g: 'v' },
+      { label: 'Palavras inapropriadas', pts: 3, g: 'v' },
+      { label: 'Sons incompreensíveis', pts: 2, g: 'v' },
+      { label: 'Nenhuma', pts: 1, g: 'v' },
+      { label: 'Obedece comandos', pts: 6, g: 'm' },
+      { label: 'Localiza dor', pts: 5, g: 'm' },
+      { label: 'Retirada à dor', pts: 4, g: 'm' },
+      { label: 'Flexão anormal (decorticação)', pts: 3, g: 'm' },
+      { label: 'Extensão anormal (descerebração)', pts: 2, g: 'm' },
+      { label: 'Nenhuma', pts: 1, g: 'm' }
     ],
     interpret: (s) => {
-      if (s >= 13) return { txt: 'TCE leve', cls: '' };
-      if (s >= 9) return { txt: 'TCE moderado', cls: 'result-warn' };
-      if (s >= 3) return { txt: 'TCE grave — IOT', cls: 'result-danger' };
-      return { txt: '', cls: '' };
+      if (s >= 13) return { txt: 'TCE leve (13-15)', cls: '' };
+      if (s >= 9) return { txt: 'TCE moderado (9-12)', cls: 'result-warn' };
+      return { txt: 'TCE grave (≤8) — proteger via aérea / considerar IOT', cls: 'result-danger' };
     }
   },
   {
@@ -4847,19 +4984,20 @@ const SCORES = [
   {
     id: 'childpugh',
     title: 'Child-Pugh',
-    desc: 'Gravidade da cirrose hepática',
+    desc: 'Gravidade da cirrose. Marque uma faixa por parâmetro; não marcado conta como 1 ponto (normal)',
+    fill: true,
+    groups: { bil: 'Bilirrubina total (mg/dL)', alb: 'Albumina (g/dL)', inr: 'INR', asc: 'Ascite', enc: 'Encefalopatia' },
     items: [
-      { label: 'Bilirrubina 2-3 (+2) ou >3 (+3)', pts: 2 },
-      { label: 'Albumina 2.8-3.5 (+2) ou <2.8 (+3)', pts: 2 },
-      { label: 'INR 1.7-2.3 (+2) ou >2.3 (+3)', pts: 2 },
-      { label: 'Ascite leve (+2) ou moderada/refratária (+3)', pts: 2 },
-      { label: 'Encefalopatia grau 1-2 (+2) ou 3-4 (+3)', pts: 2 }
+      { label: '<2', pts: 1, g: 'bil' }, { label: '2-3', pts: 2, g: 'bil' }, { label: '>3', pts: 3, g: 'bil' },
+      { label: '>3,5', pts: 1, g: 'alb' }, { label: '2,8-3,5', pts: 2, g: 'alb' }, { label: '<2,8', pts: 3, g: 'alb' },
+      { label: '<1,7', pts: 1, g: 'inr' }, { label: '1,7-2,3', pts: 2, g: 'inr' }, { label: '>2,3', pts: 3, g: 'inr' },
+      { label: 'Ausente', pts: 1, g: 'asc' }, { label: 'Leve / controlada', pts: 2, g: 'asc' }, { label: 'Moderada-grave / refratária', pts: 3, g: 'asc' },
+      { label: 'Ausente', pts: 1, g: 'enc' }, { label: 'Grau 1-2', pts: 2, g: 'enc' }, { label: 'Grau 3-4', pts: 3, g: 'enc' }
     ],
     interpret: (s) => {
-      const total = s + 5; // mínimo 5 (todos grau 1)
-      if (total <= 6) return { txt: 'Child A — cirrose compensada (sobrevida 95% em 1 ano)', cls: '' };
-      if (total <= 9) return { txt: 'Child B — cirrose moderada (sobrevida 80% em 1 ano)', cls: 'result-warn' };
-      return { txt: 'Child C — cirrose descompensada (sobrevida 45% em 1 ano)', cls: 'result-danger' };
+      if (s <= 6) return { txt: 'Child A (5-6) — compensada (sobrevida ~95% em 1 ano)', cls: '' };
+      if (s <= 9) return { txt: 'Child B (7-9) — moderada (sobrevida ~80% em 1 ano)', cls: 'result-warn' };
+      return { txt: 'Child C (10-15) — descompensada (sobrevida ~45% em 1 ano)', cls: 'result-danger' };
     }
   },
   {
@@ -4882,40 +5020,41 @@ const SCORES = [
   {
     id: 'ciwa',
     title: 'CIWA-Ar (abstinência alcoólica)',
-    desc: 'Guia de manejo. Avaliar cada 2h até CIWA <10',
+    desc: 'Digite a pontuação de cada item. Reavaliar a cada 1-2h até CIWA <10',
     items: [
-      { label: 'Náuseas/vômitos (leves=1, moderados=4, constantes=7)', pts: 4 },
-      { label: 'Tremores (0-7)', pts: 4 },
-      { label: 'Sudorese (0-7)', pts: 4 },
-      { label: 'Ansiedade (0-7)', pts: 4 },
-      { label: 'Agitação (0-7)', pts: 4 },
-      { label: 'Alucinação tátil (0-7)', pts: 4 },
-      { label: 'Alucinação auditiva (0-7)', pts: 4 },
-      { label: 'Alucinação visual (0-7)', pts: 4 },
-      { label: 'Cefaleia (0-7)', pts: 4 },
-      { label: 'Desorientação (0-4)', pts: 2 }
+      { label: 'Náuseas / vômitos', num: true, max: 7 },
+      { label: 'Tremor', num: true, max: 7 },
+      { label: 'Sudorese paroxística', num: true, max: 7 },
+      { label: 'Ansiedade', num: true, max: 7 },
+      { label: 'Agitação', num: true, max: 7 },
+      { label: 'Distúrbios táteis', num: true, max: 7 },
+      { label: 'Distúrbios auditivos', num: true, max: 7 },
+      { label: 'Distúrbios visuais', num: true, max: 7 },
+      { label: 'Cefaleia / peso na cabeça', num: true, max: 7 },
+      { label: 'Orientação / sensório', num: true, max: 4 }
     ],
     interpret: (s) => {
       if (s < 10) return { txt: 'Leve — observação, hidratação, tiamina', cls: '' };
-      if (s < 20) return { txt: 'Moderada — BZD (Diazepam 10 mg VO 6/6h)', cls: 'result-warn' };
-      return { txt: 'Grave — BZD IV + UTI (risco de delirium tremens)', cls: 'result-danger' };
+      if (s < 20) return { txt: 'Moderada — BZD (ex.: Diazepam 10 mg VO 6/6h)', cls: 'result-warn' };
+      return { txt: 'Grave — BZD IV + monitorização (risco de delirium tremens)', cls: 'result-danger' };
     }
   },
   {
     id: 'rockall',
-    title: 'Rockall (HDA)',
-    desc: 'Risco de mortalidade em HDA. ≥5 = alto risco',
+    title: 'Rockall completo (HDA)',
+    desc: 'Risco de ressangramento/morte em HDA. Marque uma opção por grupo',
+    groups: { idade: 'Idade', choque: 'Choque', comorb: 'Comorbidade', dx: 'Diagnóstico (EDA)', est: 'Estigmas (EDA)' },
     items: [
-      { label: 'Idade 60-79', pts: 1 },
-      { label: 'Idade ≥80', pts: 2 },
-      { label: 'FC ≥100 ou PAS <100', pts: 1 },
-      { label: 'Choque (FC ≥100 E PAS <100)', pts: 2 },
-      { label: 'Comorbidade: IC, DAC, grave', pts: 2 },
-      { label: 'Comorbidade: IR, IH, neoplasia', pts: 3 },
-      { label: 'EDA: Mallory-Weiss ou sem lesão', pts: 0 },
-      { label: 'EDA: outro diagnóstico benigno', pts: 1 },
-      { label: 'EDA: neoplasia TGI', pts: 2 },
-      { label: 'EDA: sangue, coágulo, vaso visível', pts: 2 }
+      { label: '60-79 anos', pts: 1, g: 'idade' },
+      { label: '≥80 anos', pts: 2, g: 'idade' },
+      { label: 'Taquicardia: FC ≥100 com PAS ≥100', pts: 1, g: 'choque' },
+      { label: 'Hipotensão: PAS <100', pts: 2, g: 'choque' },
+      { label: 'IC, DAC ou outra comorbidade maior', pts: 2, g: 'comorb' },
+      { label: 'IR, IH ou neoplasia disseminada', pts: 3, g: 'comorb' },
+      { label: 'Mallory-Weiss ou sem lesão', pts: 0, g: 'dx' },
+      { label: 'Outro diagnóstico benigno', pts: 1, g: 'dx' },
+      { label: 'Neoplasia do TGI alto', pts: 2, g: 'dx' },
+      { label: 'Sangue, coágulo aderido ou vaso visível', pts: 2, g: 'est' }
     ],
     interpret: (s) => {
       if (s < 3) return { txt: 'Baixo risco (alta precoce possível)', cls: '' };
@@ -4927,61 +5066,106 @@ const SCORES = [
 
 function renderScores() {
   const grid = document.getElementById('scores-grid');
-  var order = JSON.parse(localStorage.getItem('plantao_scores_order') || 'null');
-  if (order && order.length === SCORES.length) {
-    SCORES.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
+  var order = null;
+  try { order = JSON.parse(localStorage.getItem('plantao_scores_order') || 'null'); } catch(e) {}
+  if (order && order.length) {
+    SCORES.sort((a,b) => {
+      var ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+      return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+    });
   }
-  grid.innerHTML = SCORES.map((sc,idx) => `
+  grid.innerHTML = SCORES.map((sc,idx) => {
+    var lastG = null;
+    var itens = sc.items.map((it, i) => {
+      var head = '';
+      if (it.g && it.g !== lastG) head = `<div class="score-grp">${(sc.groups && sc.groups[it.g]) || ''}</div>`;
+      lastG = it.g || null;
+      if (it.num) {
+        return head + `
+          <div class="score-item">
+            <label for="${sc.id}-${i}">${it.label}</label>
+            <span class="pts">0-${it.max}</span>
+            <input type="number" class="score-num" id="${sc.id}-${i}" min="0" max="${it.max}" step="1" placeholder="0" data-max="${it.max}" oninput="calcScore('${sc.id}')">
+          </div>`;
+      }
+      return head + `
+          <div class="score-item${it.g ? ' score-radio' : ''}">
+            <label for="${sc.id}-${i}">${it.label}</label>
+            <span class="pts">${it.pts >= 0 ? '+' : ''}${it.pts}</span>
+            <input type="checkbox" id="${sc.id}-${i}" data-pts="${it.pts}" data-g="${it.g || ''}" onchange="scoreCheck(this,'${sc.id}')">
+          </div>`;
+    }).join('');
+    return `
     <div class="panel draggable-item" draggable="true" data-idx="${idx}" data-sid="${sc.id}">
       <h2>${sc.title}</h2>
       <div class="desc">${sc.desc}</div>
-      <div id="score-items-${sc.id}">
-        ${sc.items.map((it, i) => `
-          <div class="score-item">
-            <label for="${sc.id}-${i}">${it.label}</label>
-            <span class="pts">+${it.pts}</span>
-            <input type="checkbox" id="${sc.id}-${i}" data-pts="${it.pts}" onchange="calcScore('${sc.id}')">
-          </div>
-        `).join('')}
-      </div>
+      <div id="score-items-${sc.id}">${itens}</div>
       <div class="result" id="result-${sc.id}"><strong>0</strong> pontos</div>
-      <button onclick="limparScore('${sc.id}')" style="margin-top:8px;width:100%;padding:6px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:1px;background:transparent;border:1px solid var(--line-2);border-radius:6px;color:var(--txt-3);cursor:pointer;" onmouseover="this.style.borderColor='var(--cyan)';this.style.color='var(--cyan)'" onmouseout="this.style.borderColor='var(--line-2)';this.style.color='var(--txt-3)'">[ Limpar ]</button>
-    </div>
-  `).join('');
-  // Drag scores
+      <button onclick="limparScore('${sc.id}')" class="btn-limpar-calc">[ Limpar ]</button>
+    </div>`;
+  }).join('');
+  SCORES.forEach(function(sc) { if (sc.fill) calcScore(sc.id); });
   initDrag(grid, SCORES, function(arr) {
     localStorage.setItem('plantao_scores_order', JSON.stringify(arr.map(s=>s.id)));
+    renderScores();
   });
+}
+
+// Itens com grupo funcionam como opção única (marcar um desmarca os outros do grupo)
+function scoreCheck(el, id) {
+  if (el.checked && el.dataset.g) {
+    document.querySelectorAll('#score-items-' + id + ' input[type="checkbox"]').forEach(function(c) {
+      if (c !== el && c.dataset.g === el.dataset.g) c.checked = false;
+    });
+  }
+  calcScore(id);
 }
 
 function calcScore(id) {
   const sc = SCORES.find(s => s.id === id);
-  const checks = document.querySelectorAll(`#score-items-${id} input:checked`);
-  let total = 0;
-  checks.forEach(c => total += parseFloat(c.dataset.pts));
-  const interp = sc.interpret(total);
+  if (!sc) return;
+  let total = 0, maxItem = 0, incompleto = false;
+  document.querySelectorAll(`#score-items-${id} input[type="checkbox"]:checked`).forEach(c => {
+    var p = parseFloat(c.dataset.pts) || 0;
+    total += p; if (p > maxItem) maxItem = p;
+  });
+  document.querySelectorAll(`#score-items-${id} input.score-num`).forEach(c => {
+    var v = parseFloat(c.value); if (!isFinite(v)) return;
+    v = Math.max(0, Math.min(parseFloat(c.dataset.max) || 7, Math.round(v)));
+    total += v;
+  });
+  if (sc.fill) {
+    var grupos = {};
+    sc.items.forEach(function(it) { if (it.g) grupos[it.g] = Math.min(grupos[it.g] === undefined ? Infinity : grupos[it.g], it.pts); });
+    Object.keys(grupos).forEach(function(g) {
+      if (!document.querySelector(`#score-items-${id} input[data-g="${g}"]:checked`)) { total += grupos[g]; incompleto = true; }
+    });
+  }
+  const interp = sc.interpret(total, { maxItem: maxItem });
   const el = document.getElementById('result-' + id);
   el.className = 'result ' + (interp.cls || '');
-  el.innerHTML = `<strong>${total}</strong> pontos<br>${interp.txt}`;
+  el.innerHTML = `<strong>${total}</strong> pontos<br>${interp.txt}` +
+    (incompleto ? '<br><span style="font-size:10.5px;color:var(--txt-3);">Componentes não marcados contados com o valor mínimo.</span>' : '');
 }
 
 // =================== ATALHOS DE TECLADO ===================
 document.addEventListener('keydown', (e) => {
   // "/" → focar busca da aba ativa
-  if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+  if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
     e.preventDefault();
     if (STATE.section === 'minhas') {
       document.getElementById('search-minhas').focus();
     } else {
       setSection('prescricoes');
-      document.getElementById('search').focus();
+      var sr = document.getElementById('search-rx'); if (sr) sr.focus();
     }
   }
   // ESC → limpar busca
   if (e.key === 'Escape') {
-    if (document.activeElement.id === 'search') {
-      document.getElementById('search').value = '';
-      renderList();
+    var ae = document.activeElement;
+    if (ae && (ae.id === 'search-rx' || ae.id === 'search-ped')) {
+      ae.value = '';
+      if (ae.id === 'search-rx') renderRx(); else renderPed();
     } else if (document.activeElement.id === 'search-minhas') {
       document.getElementById('search-minhas').value = '';
       renderMinhas();
@@ -4994,7 +5178,7 @@ document.addEventListener('keydown', (e) => {
     setSection(sects[parseInt(e.key)-1]);
   }
   // T → toggle tema
-  if (e.key === 't' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+  if (e.key === 't' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
     toggleTheme();
   }
 });
@@ -5046,76 +5230,67 @@ function apiCallJsonp(params) {
 }
 
 async function apiPost(body) {
-  // A nuvem é compartilhada, mas cada usuário tem o seu espaço separado.
-  // Toda escrita leva o dono junto para o Apps Script gravar/filtrar por usuário.
+  // A nuvem é compartilhada; cada escrita leva o "user" (espaço) junto.
   try {
     body = Object.assign({}, body || {});
-    if (!body.user) {
-      body.user = (typeof getActiveUser === 'function') ? getActiveUser() : 'principal';
-    }
+    if (!body.user) body.user = getActiveUser();
   } catch(e) {}
+  var payload = JSON.stringify(body);
   try {
-    // Tentar com cors primeiro (lê resposta)
     const res = await fetch(AS_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      credentials: 'omit',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(body)
+      method: 'POST', redirect: 'follow', credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain' }, body: payload
     });
-    if (res.ok) {
-      var txt = await res.text();
-      try { return JSON.parse(txt); } catch(e2) { return { ok: true }; }
-    }
-    // Se falhou, tentar no-cors (fire-and-forget — POST chega mas não lê resposta)
-    await fetch(AS_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      credentials: 'omit',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(body)
-    });
-    return { ok: true, mode: 'no-cors' };
+    if (!res.ok) return { ok: false, status: res.status };
+    var txt = await res.text();
+    try {
+      var j = JSON.parse(txt);
+      if (j && typeof j === 'object' && typeof j.ok === 'undefined' && !j.error) j.ok = true;
+      return j;
+    } catch(e2) { return { ok: !String(txt).startsWith('<!') }; }
   } catch(e) {
-    console.error('apiPost offline:', e);
-    return null;
+    // Falha de rede/CORS: uma única tentativa "no-cors" (resposta ilegível)
+    try {
+      await fetch(AS_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: payload });
+      return { ok: true, unconfirmed: true };
+    } catch(e3) { console.error('apiPost offline:', e3); return null; }
   }
 }
+function apiOk(r) { return !!(r && r.ok !== false && !r.error); }
 
-// =================== SYNC ANAMNESE MODELS (Google Sheets) ===================
-async function syncAnamToCloud() {
-  try {
-    await apiPost({ action:'saveAnamModels', data: ANAM_MODELS });
-  } catch(e) { console.warn('sync anam falhou', e); }
+// =================== SYNC MODELOS (anamnese / conduta) ===================
+// Regra: só SOBE quando houve alteração local (flag "dirty"); senão só BAIXA.
+// Assim um PC novo (lista vazia) nunca apaga o que está na nuvem.
+function markModelsDirty(kind) { try { localStorage.setItem('plantao_' + kind + '_dirty', String(Date.now())); } catch(e) {} }
+async function pushModels(kind) {
+  var key = 'plantao_' + kind + '_dirty';
+  var t = localStorage.getItem(key);
+  var r = await apiPost({ action: kind === 'anam' ? 'saveAnamModels' : 'saveCondutaModels', data: kind === 'anam' ? ANAM_MODELS : CONDUTA_MODELS, user: 'principal' });
+  if (apiOk(r)) { if (localStorage.getItem(key) === t) localStorage.removeItem(key); return true; }
+  return false;
 }
-async function loadAnamFromCloud() {
-  try {
-    var j = await apiCall({ action: 'getAnamModels' });
-    console.log('loadAnam response:', JSON.stringify(j));
-    if (j && j.data && j.data.length) {
-      ANAM_MODELS = j.data;
-      localStorage.setItem('plantao_anam_models', JSON.stringify(ANAM_MODELS));
-      renderCustomAnamBtns();
-    }
-  } catch(e) { console.warn('load anam falhou', e); }
-}
-
-// =================== SYNC CONDUTA MODELS (Google Sheets) ===================
-async function syncCondutaToCloud() {
-  try {
-    await apiPost({ action:'saveCondutaModels', data: CONDUTA_MODELS });
-  } catch(e) { console.warn('sync conduta falhou', e); }
-}
-async function loadCondutaFromCloud() {
-  try {
-    var j = await apiCall({ action: 'getCondutaModels' });
-    console.log('loadConduta response:', JSON.stringify(j));
-    if (j && j.data && j.data.length) {
-      CONDUTA_MODELS = j.data;
-      localStorage.setItem('plantao_conduta_models', JSON.stringify(CONDUTA_MODELS));
-      renderCondutaModelBtns();
-    }
-  } catch(e) { console.warn('load conduta falhou', e); }
+async function syncAnamToCloud() { markModelsDirty('anam'); return pushModels('anam'); }
+async function syncCondutaToCloud() { markModelsDirty('conduta'); return pushModels('conduta'); }
+async function pullModels(kind) {
+  if (localStorage.getItem('plantao_' + kind + '_dirty')) return pushModels(kind);
+  var j = await apiCall({ action: kind === 'anam' ? 'getAnamModels' : 'getCondutaModels', user: 'principal' });
+  if (!j || !Array.isArray(j.data)) return false;
+  var local = kind === 'anam' ? ANAM_MODELS : CONDUTA_MODELS;
+  var data = j.data.filter(function(m) { return m && m.id; });
+  var flag = 'plantao_sync_v2_' + kind;
+  if (!localStorage.getItem(flag)) {
+    // 1ª vez nesta versão: une o que é só local com a nuvem (nada se perde)
+    var ids = {}; data.forEach(function(m) { ids[m.id] = 1; });
+    var soLocal = local.filter(function(m) { return m && m.id && !ids[m.id]; });
+    localStorage.setItem(flag, '1');
+    if (soLocal.length) { data = data.concat(soLocal); markModelsDirty(kind); }
+  }
+  if (JSON.stringify(data) !== JSON.stringify(local)) {
+    if (kind === 'anam') { ANAM_MODELS = data; localStorage.setItem('plantao_anam_models', JSON.stringify(data)); renderCustomAnamBtns(); }
+    else { CONDUTA_MODELS = data; localStorage.setItem('plantao_conduta_models', JSON.stringify(data)); renderCondutaModelBtns(); }
+  }
+  if (localStorage.getItem('plantao_' + kind + '_dirty')) await pushModels(kind);
+  return true;
 }
 
 // =================== PERFIL MÉDICO (cloud + localStorage fallback) ===================
@@ -5159,12 +5334,51 @@ let syncStatus = 'idle'; // idle, syncing, synced, error
 
 function updateSyncBadge(status, msg) {
   syncStatus = status;
-  const el = document.getElementById('sync-status');
-  if (!el) return;
   const icons = { idle: '◌', syncing: '◎', synced: '◉', error: '✕' };
   const colors = { idle: 'var(--txt-4)', syncing: 'var(--warn)', synced: 'var(--vital)', error: 'var(--pulse)' };
-  el.style.color = colors[status] || 'var(--txt-4)';
-  el.textContent = (icons[status] || '') + ' ' + (msg || status);
+  const el = document.getElementById('sync-status');
+  if (el) {
+    el.style.color = colors[status] || 'var(--txt-4)';
+    el.textContent = (icons[status] || '') + ' ' + (msg || status);
+  }
+  const pill = document.getElementById('sync-pill');
+  if (pill) {
+    pill.setAttribute('data-st', status);
+    pill.title = (msg || status) + ' — clique para sincronizar';
+    var t = pill.querySelector('.sp-txt');
+    if (t) t.textContent = status === 'syncing' ? 'sincronizando' : status === 'synced' ? 'sincronizado' : status === 'error' ? 'offline' : 'nuvem';
+  }
+}
+
+// =================== TOAST / PERGUNTA ===================
+function toast(msg, tipo) {
+  var wrap = document.getElementById('toast-wrap');
+  if (!wrap) { alert(msg); return; }
+  var t = document.createElement('div');
+  t.className = 'toast toast-' + (tipo || 'info');
+  t.textContent = msg;
+  wrap.appendChild(t);
+  requestAnimationFrame(function() { t.classList.add('show'); });
+  setTimeout(function() { t.classList.remove('show'); setTimeout(function() { t.remove(); }, 300); }, tipo === 'err' ? 4200 : 2600);
+}
+var _askResolve = null;
+function askText(titulo, rotulo, valor, extraHtml, okTxt) {
+  return new Promise(function(resolve) {
+    _askResolve = resolve;
+    document.getElementById('ask-title').textContent = titulo;
+    document.getElementById('ask-label').textContent = rotulo;
+    document.getElementById('ask-extra').innerHTML = extraHtml || '';
+    document.getElementById('ask-ok').textContent = okTxt || 'Salvar';
+    var inp = document.getElementById('ask-input');
+    inp.value = valor || '';
+    document.getElementById('ask-modal').style.display = 'flex';
+    setTimeout(function() { inp.focus(); inp.select(); }, 60);
+  });
+}
+function askFechar(v) {
+  document.getElementById('ask-modal').style.display = 'none';
+  var r = _askResolve; _askResolve = null;
+  if (r) r(v === null ? null : String(v).trim());
 }
 
 // Chave do editor por usuário: Principal usa a original (+nuvem); dependente tem a sua, zerada e local
@@ -5174,146 +5388,383 @@ function customKey(userId) {
 }
 
 function loadCustom() {
-  var ativo = (typeof getActiveUser === 'function') ? getActiveUser() : 'principal';
-  try { CUSTOM = JSON.parse(localStorage.getItem(customKey(ativo)) || '[]'); }
-  catch(e) { CUSTOM = []; }
-  if (ativo === 'principal') {
-    migrarMinhasParaCustom();
-    renderCustom();
-    syncFromCloud();   // só o Principal sincroniza com a nuvem
-  } else {
-    renderCustom();     // dependente: editor local, começa zerado
-  }
+  var ativo = getActiveUser();
+  if (ativo === 'principal' && !localStorage.getItem('plantao_sync_v2')) migrarMinhasParaCustom();
+  CUSTOM = readExtras(customKey(ativo));
+  renderCustom();
 }
 
-// Recarrega o editor ao trocar de usuário
+// Recarrega o editor ao trocar de usuário (dados já estão locais; a nuvem sincroniza em segundo plano)
 function recarregarEditorUsuario() {
-  var ativo = (typeof getActiveUser === 'function') ? getActiveUser() : 'principal';
-  try { CUSTOM = JSON.parse(localStorage.getItem(customKey(ativo)) || '[]'); }
-  catch(e) { CUSTOM = []; }
+  CUSTOM = readExtras(customKey(getActiveUser()));
   if (typeof renderCustom === 'function') renderCustom();
-  // Puxa da nuvem o espaço DESTE usuário
-  if (typeof syncFromCloud === 'function') syncFromCloud();
 }
 
-// Garante que TODA conduta de Minhas (incl. as antigas que só estavam em
-// minhas_extra) exista no CUSTOM com flag _minhas — assim sobem para a nuvem
-// e passam a aparecer em Minhas em todos os PCs.
+// Garante que condutas antigas de Minhas (minhas_extra) existam no editor do Principal (_minhas)
 function migrarMinhasParaCustom() {
-  var extras = [];
-  try { extras = JSON.parse(localStorage.getItem('plantao_minhas_extra') || '[]'); } catch(e) {}
+  var extras = readExtras('plantao_minhas_extra');
+  var store = readExtras('plantao_custom');
   var byId = {};
-  CUSTOM.forEach(function(c) { byId[c.id] = c; });
+  store.forEach(function(c) { if (c && c.id) byId[c.id] = c; });
   var mudou = false;
   extras.forEach(function(e) {
     if (!e || !e.id) return;
     if (byId[e.id]) {
-      if (!byId[e.id]._minhas) { byId[e.id]._minhas = true; mudou = true; }
+      if (!byId[e.id]._minhas) { byId[e.id]._minhas = true; byId[e.id]._pending = true; mudou = true; }
     } else {
-      CUSTOM.push({ id: e.id, cat: e.cat || 'CUSTOM', title: e.title || '', rx: e.rx || '', emoji: e.emoji || '', _minhas: true });
+      store.push({ id: e.id, cat: e.cat || 'CUSTOM', title: e.title || '', rx: e.rx || '', emoji: e.emoji || '', _minhas: true, _pending: true });
       mudou = true;
     }
   });
-  if (mudou) saveCustomLocal();
+  if (mudou) localStorage.setItem('plantao_custom', JSON.stringify(store));
 }
 
+// =================== NUVEM KV ===================
+// Guarda blocos JSON (usuários, dependentes, itens/modelos da internação) usando
+// a ação "save" que o Apps Script já tem — no espaço do Principal, com id "__kv_<chave>__<parte>".
+// Conteúdo em base64 (prefixo "K") para o Sheets não converter em fórmula/número.
+function sha256hex(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var bytes=unescape(encodeURIComponent(ascii)), i, j, words=[], k=[], h=[], p=2, len=bytes.length*8;
+  for(var c=0;c<64;p++){ var isP=true; for(var d=2;d*d<=p;d++){ if(p%d===0){isP=false;break;} } if(isP){ if(c<8) h[c]=(Math.pow(p,.5)*4294967296)|0; k[c++]=(Math.pow(p,1/3)*4294967296)|0; } }
+  bytes+='\x80'; while(bytes.length%64-56) bytes+='\x00';
+  for(i=0;i<bytes.length;i++){ j=bytes.charCodeAt(i); words[i>>2]|=j<<((3-i)%4)*8; }
+  words[words.length]=((len/4294967296)|0); words[words.length]=len;
+  for(j=0;j<words.length;){ var w=words.slice(j,j+=16), old=h.slice(0);
+    for(i=0;i<64;i++){ var w15=w[i-15], w2=w[i-2], a=h[0], e=h[4];
+      var t1=h[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&h[5])^((~e)&h[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));
+      h=[(t1+t2)|0].concat(h); h[4]=(h[4]+t1)|0; h.length=8; }
+    for(i=0;i<8;i++) h[i]=(h[i]+old[i])|0; }
+  var out=''; for(i=0;i<8;i++){ for(j=3;j+1;j--){ var b=(h[i]>>(j*8))&255; out+=((b<16)?'0':'')+b.toString(16); } } return out;
+}
+
+var KV_PREFIX = '__kv_';
+var KV_CHUNK = 40000;
+function kvLocalKey(k) { return 'plantao_kv_' + k; }
+function kvGet(k) { try { return JSON.parse(localStorage.getItem(kvLocalKey(k)) || 'null'); } catch(e) { return null; } }
+function kvPut(k, o) { try { localStorage.setItem(kvLocalKey(k), JSON.stringify(o)); } catch(e) { console.warn('kvPut', e); } }
+function b64enc(str) {
+  var bytes = new TextEncoder().encode(str), bin = '';
+  for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+function b64dec(b) {
+  var bin = atob(b), bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function mergeById(a, b) {
+  var m = {}, out = [];
+  (a || []).concat(b || []).forEach(function(x) { if (!x || !x.id || m[x.id]) return; m[x.id] = 1; out.push(x); });
+  return out;
+}
+var KV_DEFS = {
+  users: {
+    build: function() { return readExtras('plantao_users'); },
+    apply: function(d) { localStorage.setItem('plantao_users', JSON.stringify(Array.isArray(d) ? d : [])); limparDependentesOrfaos(); },
+    merge: mergeById,
+    after: function() { renderUserBar(); renderUserBanner(); renderUserExames(); }
+  },
+  int_salvos: {
+    build: function() { return { atb: getSalvos('atb'), extra: getSalvos('extra') }; },
+    apply: function(d) { d = d || {}; ['atb', 'extra'].forEach(function(k) { localStorage.setItem(keySalvos(k), JSON.stringify(Array.isArray(d[k]) ? d[k] : [])); }); },
+    merge: function(a, b) {
+      a = a || {}; b = b || {}; var o = {};
+      ['atb', 'extra'].forEach(function(k) { var l = (a[k] || []).slice(); (b[k] || []).forEach(function(t) { if (l.indexOf(t) < 0) l.push(t); }); o[k] = l; });
+      return o;
+    },
+    after: function() { renderSalvosPills(); }
+  },
+  int_modelos: {
+    build: function() { return readExtras('plantao_int_modelos'); },
+    apply: function(d) { localStorage.setItem('plantao_int_modelos', JSON.stringify(Array.isArray(d) ? d : [])); },
+    merge: mergeById,
+    after: function() { if (typeof renderIntModelos === 'function') renderIntModelos(); }
+  }
+};
+function depDef(uid) {
+  return {
+    build: function() { return { minhas: readExtras(minhasKey(uid)), exames: readExtras(examesKey(uid)), custom: readExtras(customKey(uid)) }; },
+    apply: function(d) {
+      d = d || {};
+      localStorage.setItem(minhasKey(uid), JSON.stringify(d.minhas || []));
+      localStorage.setItem(examesKey(uid), JSON.stringify(d.exames || []));
+      localStorage.setItem(customKey(uid), JSON.stringify(d.custom || []));
+    },
+    merge: function(a, b) { a = a || {}; b = b || {}; return { minhas: mergeById(a.minhas, b.minhas), exames: mergeById(a.exames, b.exames), custom: mergeById(a.custom, b.custom) }; },
+    after: function() {
+      if (getActiveUser() !== uid) return;
+      CUSTOM = readExtras(customKey(uid)); renderCustom();
+      renderUserBanner(); renderUserExames(); buildCatsMinhas(); renderMinhas();
+    }
+  };
+}
+function kvDef(k) { return KV_DEFS[k] || (k.indexOf('dep_') === 0 ? depDef(k.slice(4)) : null); }
+function kvVazio(d) {
+  if (!d) return true;
+  if (Array.isArray(d)) return d.length === 0;
+  return Object.keys(d).every(function(k) { return !d[k] || (Array.isArray(d[k]) && !d[k].length); });
+}
+function kvAllLocalKeys() {
+  var out = [];
+  for (var i = 0; i < localStorage.length; i++) { var key = localStorage.key(i); if (key && key.indexOf('plantao_kv_') === 0) out.push(key.slice(11)); }
+  return out;
+}
+var _kvTimer = null;
+// Marca uma chave como alterada localmente e agenda o envio
+function kvTouch(k) {
+  var def = kvDef(k); if (!def) return;
+  var prev = kvGet(k);
+  kvPut(k, { ts: Date.now(), dirty: true, m: !!(prev && prev.m), data: def.build() });
+  clearTimeout(_kvTimer);
+  _kvTimer = setTimeout(kvFlush, 700);
+}
+function touchDep(uid) { if (uid && uid !== 'principal') kvTouch('dep_' + uid); }
+async function kvFlush() {
+  var keys = kvAllLocalKeys().filter(function(k) { var o = kvGet(k); return o && o.dirty && !o.m; });
+  if (!keys.length) return;
+  updateSyncBadge('syncing', 'salvando...');
+  var ok = true;
+  for (var i = 0; i < keys.length; i++) { if (!(await kvPush(keys[i]))) ok = false; }
+  if (ok) updateSyncBadge('synced', 'salvo na nuvem ✓ ' + horaCurta());
+}
+async function kvPush(k) {
+  var o = kvGet(k); if (!o) return false;
+  var str = b64enc(JSON.stringify({ ts: o.ts, data: o.data }));
+  var parts = [];
+  for (var i = 0; i < str.length; i += KV_CHUNK) parts.push(str.slice(i, i + KV_CHUNK));
+  if (!parts.length) parts = [''];
+  var n = parts.length;
+  // parte 0 (cabeçalho) por último: quem lê nunca vê cabeçalho novo com partes velhas
+  for (var p = n - 1; p >= 0; p--) {
+    var r = await apiPost({ action: 'save', user: 'principal', id: KV_PREFIX + k + '__' + p, cat: '__SYS__', title: 'KV|' + n + '|' + o.ts, rx: 'K' + parts[p], emoji: '', _minhas: false });
+    if (!apiOk(r)) { updateSyncBadge('error', 'sem conexão — salvo só neste aparelho'); return false; }
+  }
+  var cur = kvGet(k);
+  if (cur && cur.ts === o.ts) { cur.dirty = false; kvPut(k, cur); }
+  return true;
+}
+function kvParseCloud(items) {
+  var groups = {};
+  (items || []).forEach(function(c) {
+    var id = String((c && c.id) || '');
+    if (id.indexOf(KV_PREFIX) !== 0) return;
+    var rest = id.slice(KV_PREFIX.length), cut = rest.lastIndexOf('__');
+    if (cut < 0) return;
+    var k = rest.slice(0, cut), idx = parseInt(rest.slice(cut + 2), 10);
+    (groups[k] = groups[k] || {})[idx] = c;
+  });
+  var out = {};
+  Object.keys(groups).forEach(function(k) {
+    var g = groups[k], head = g[0]; if (!head) return;
+    var n = parseInt(String(head.title || head.titulo || '').split('|')[1], 10) || 1;
+    var str = '';
+    for (var i = 0; i < n; i++) {
+      if (!g[i]) return;
+      var rx = String(g[i].rx || g[i].prescricao || '');
+      str += rx.charAt(0) === 'K' ? rx.slice(1) : rx;
+    }
+    try { var obj = JSON.parse(b64dec(str)); if (obj && typeof obj.ts === 'number') out[k] = obj; }
+    catch(e) { console.warn('KV ilegível:', k, e); }
+  });
+  return out;
+}
+// 1ª execução: tudo que já existia neste aparelho entra como "migração" (mesclado com a nuvem)
+function kvMigrate() {
+  var keys = Object.keys(KV_DEFS).concat(getUsers().map(function(u) { return 'dep_' + u.id; }));
+  keys.forEach(function(k) {
+    if (kvGet(k)) return;
+    var data = kvDef(k).build();
+    kvPut(k, { ts: 0, dirty: !kvVazio(data), m: !kvVazio(data), data: data });
+  });
+}
+async function kvSyncWith(cloud) {
+  var set = {};
+  kvAllLocalKeys().forEach(function(k) { set[k] = 1; });
+  Object.keys(cloud).forEach(function(k) { set[k] = 1; });
+  var keys = Object.keys(set).sort(function(a, b) { return a === 'users' ? -1 : b === 'users' ? 1 : 0; });
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i], def = kvDef(k); if (!def) continue;
+    var loc = kvGet(k), cl = cloud[k];
+    if (k.indexOf('dep_') === 0 && !getUsers().some(function(u) { return 'dep_' + u.id === k; })) {
+      if (loc && loc.dirty) await kvPush(k);   // usuário removido: sobe o "vazio" e esquece
+      localStorage.removeItem(kvLocalKey(k));
+      continue;
+    }
+    try {
+      if (loc && loc.m) {
+        var merged = cl ? def.merge(cl.data, loc.data) : loc.data;
+        def.apply(merged);
+        kvPut(k, { ts: Date.now(), dirty: true, m: false, data: merged });
+        if (def.after) def.after();
+        await kvPush(k);
+      } else if (loc && loc.dirty && (!cl || loc.ts >= cl.ts)) {
+        await kvPush(k);
+      } else if (cl && (!loc || cl.ts > loc.ts)) {
+        def.apply(cl.data);
+        kvPut(k, { ts: cl.ts, dirty: false, m: false, data: cl.data });
+        if (def.after) def.after();
+      }
+    } catch(e) { console.error('kvSync', k, e); }
+  }
+}
+function limparDependentesOrfaos() {
+  var ids = {}; getUsers().forEach(function(u) { ids[u.id] = 1; });
+  var prefixes = ['plantao_minhas_extra__', 'plantao_exames__', 'plantao_custom__'];
+  var rm = [];
+  for (var i = 0; i < localStorage.length; i++) {
+    var key = localStorage.key(i) || '';
+    prefixes.forEach(function(p) { if (key.indexOf(p) === 0 && !ids[key.slice(p.length)]) rm.push(key); });
+  }
+  rm.forEach(function(k) { localStorage.removeItem(k); });
+  var a = getActiveUser();
+  if (a !== 'principal' && !ids[a]) { setActiveUser('principal'); CUSTOM = readExtras('plantao_custom'); renderCustom(); buildCatsMinhas(); renderMinhas(); }
+}
+// Lista antiga de usuários (ação getUsers) — importada uma única vez
+async function migrarUsuariosLegado() {
+  if (localStorage.getItem('plantao_users_legacy_ok')) return;
+  var r = await apiCall({ action: 'getUsers', user: 'principal' });
+  if (r && Array.isArray(r.data)) {
+    var local = getUsers(), merged = mergeById(local, r.data);
+    if (merged.length !== local.length) {
+      localStorage.setItem('plantao_users', JSON.stringify(merged));
+      var o = kvGet('users');
+      if (o && !o.m) kvTouch('users');
+      renderUserBar();
+    }
+  }
+  localStorage.setItem('plantao_users_legacy_ok', '1');
+}
+function horaCurta() { return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+function boolNuvem(v, fallback) {
+  if (typeof v === 'boolean') return v;
+  if (typeof v === 'string' && v !== '') return /^(true|1|sim|verdadeiro)$/i.test(v);
+  if (typeof v === 'number') return v !== 0;
+  return !!fallback;
+}
+
+// =================== SYNC PRINCIPAL ===================
+var SYNC_GEN = 0, _syncing = false, _lastSync = 0;
 async function syncFromCloud() {
+  if (_syncing) return;
+  _syncing = true;
+  var gen = ++SYNC_GEN;
   updateSyncBadge('syncing', 'sincronizando...');
   try {
-    // 1. Subir condutas custom
-    for (const c of CUSTOM) { await saveCustomCloud(c); }
-
-    // 2. Subir anam models
-    await apiPost({ action: 'saveAnamModels', data: ANAM_MODELS });
-
-    // 3. Subir conduta models
-    await apiPost({ action: 'saveCondutaModels', data: CONDUTA_MODELS });
-
-    // 4. Baixar condutas custom da nuvem e MESCLAR (nunca apaga itens locais)
-    const r = await apiCall({ action: 'list' });
-    var itensNuvem = (r && (r.items || r.data)) || null;
-    if (itensNuvem) {
-      var merged = {};
-      // base: o que já temos localmente
-      CUSTOM.forEach(function(c) { merged[c.id] = c; });
-      // sobrepõe com o que veio da nuvem
-      itensNuvem.forEach(function(c) {
-        if (!c || !c.id) return;
-        merged[c.id] = {
-          id: c.id,
-          cat: c.cat || c.categoria || 'GERAL',
-          title: c.title || c.titulo || '',
-          rx: c.rx || c.prescricao || '',
-          emoji: c.emoji || (merged[c.id] && merged[c.id].emoji) || '',
-          _minhas: (typeof c._minhas !== 'undefined') ? c._minhas : (merged[c.id] && merged[c.id]._minhas) || false
-        };
-      });
-      CUSTOM = Object.keys(merged).map(function(k) { return merged[k]; });
-      saveCustomLocal();
-      renderCustom();
-      // Reconstrói minhas_extra a partir dos itens marcados _minhas
-      var minhasExtra = CUSTOM.filter(function(c){ return c._minhas; }).map(function(c){
-        return { id: c.id, cat: c.cat, title: c.title, rx: c.rx, emoji: c.emoji || '', _minhas: true };
-      });
-      localStorage.setItem(minhasKey(getActiveUser()), JSON.stringify(minhasExtra));
-      buildCatsMinhas();
-      renderMinhas();
-    }
-
-    // 5. Baixar anam models
-    const ra = await apiCall({ action: 'getAnamModels' });
-    if (ra && ra.data && ra.data.length) {
-      ANAM_MODELS = ra.data;
-      localStorage.setItem('plantao_anam_models', JSON.stringify(ANAM_MODELS));
-      renderCustomAnamBtns();
-    }
-
-    // 6. Baixar conduta models
-    const rc = await apiCall({ action: 'getCondutaModels' });
-    if (rc && rc.data && rc.data.length) {
-      CONDUTA_MODELS = rc.data;
-      localStorage.setItem('plantao_conduta_models', JSON.stringify(CONDUTA_MODELS));
-      renderCondutaModelBtns();
-    }
-
-    updateSyncBadge('synced', 'sincronizado ✓');
-    console.log('Sync completo — subiu e baixou tudo');
+    if (!localStorage.getItem('plantao_sync_v2')) migrarMinhasParaCustom();
+    await migrarUsuariosLegado();
+    kvMigrate();
+    await processarExclusoesPendentes();
+    const r = await apiCall({ action: 'list', user: 'principal' });
+    if (!r || !(r.items || r.data)) throw new Error('nuvem indisponível');
+    if (gen !== SYNC_GEN) return;
+    var itens = r.items || r.data || [];
+    await kvSyncWith(kvParseCloud(itens));
+    await sincronizarCustomPrincipal(itens.filter(function(c) { return c && c.id && String(c.id).indexOf(KV_PREFIX) !== 0; }));
+    await pullModels('anam');
+    await pullModels('conduta');
+    localStorage.setItem('plantao_sync_v2', '1');
+    _lastSync = Date.now();
+    updateSyncBadge('synced', 'sincronizado ✓ ' + horaCurta());
   } catch(e) {
     console.error('sync erro:', e);
-    updateSyncBadge('error', 'offline (usando local)');
+    updateSyncBadge('error', 'offline — usando dados locais');
+  } finally {
+    _syncing = false;
   }
+}
+
+// Mescla o editor do Principal com a nuvem SEM perder nada:
+// - item só local e pendente (_pending) → sobe
+// - item só local e já sincronizado antes → foi excluído em outro PC → sai
+// - item nos dois → vale a nuvem, a menos que a edição local ainda não tenha subido
+async function sincronizarCustomPrincipal(nuvem) {
+  var primeira = !localStorage.getItem('plantao_sync_v2');
+  var del = readExtras('plantao_custom_del');
+  var local = readExtras('plantao_custom');
+  var byLocal = {}, byCloud = {};
+  local.forEach(function(c) { if (c && c.id) byLocal[c.id] = c; });
+  var out = [];
+  nuvem.forEach(function(c) {
+    if (byCloud[c.id] || del.indexOf(c.id) >= 0) return;
+    byCloud[c.id] = 1;
+    var l = byLocal[c.id];
+    if (l && l._pending) { out.push(l); return; }
+    out.push({
+      id: c.id,
+      cat: c.cat || c.categoria || 'GERAL',
+      title: c.title || c.titulo || '',
+      rx: c.rx || c.prescricao || '',
+      emoji: c.emoji || (l && l.emoji) || '',
+      _minhas: boolNuvem(c._minhas, l && l._minhas)
+    });
+  });
+  local.forEach(function(l) {
+    if (!l || !l.id || byCloud[l.id]) return;
+    if (l._pending || primeira) { l._pending = true; out.push(l); }
+  });
+  localStorage.setItem('plantao_custom', JSON.stringify(out));
+  localStorage.setItem('plantao_minhas_extra', JSON.stringify(out.filter(function(c) { return c._minhas; }).map(function(c) {
+    return { id: c.id, cat: c.cat, title: c.title, rx: c.rx, emoji: c.emoji || '', _minhas: true };
+  })));
+  if (getActiveUser() === 'principal') { CUSTOM = out; renderCustom(); }
+  buildCatsMinhas();
+  renderMinhas();
+  var pend = out.filter(function(c) { return c._pending; });
+  for (var i = 0; i < pend.length; i++) await saveCustomCloud(pend[i]);
 }
 
 function saveCustomLocal() {
-  try { localStorage.setItem(customKey(), JSON.stringify(CUSTOM)); } catch(e) {}
+  var u = getActiveUser();
+  try { localStorage.setItem(customKey(u), JSON.stringify(CUSTOM)); } catch(e) {}
+  touchDep(u);
 }
 
+function setPendente(id, v) {
+  var arr = readExtras('plantao_custom'), ch = false;
+  arr.forEach(function(c) { if (c.id === id && !!c._pending !== v) { c._pending = v; ch = true; } });
+  if (ch) localStorage.setItem('plantao_custom', JSON.stringify(arr));
+  if (getActiveUser() === 'principal') CUSTOM.forEach(function(c) { if (c.id === id) c._pending = v; });
+}
+
+// Só para o espaço do Principal (dependentes sincronizam pelo bloco KV deles)
 async function saveCustomCloud(item) {
+  if (!item || !item.id) return false;
+  setPendente(item.id, true);
   updateSyncBadge('syncing', 'salvando...');
-  const r = await apiPost({
-    action: 'save',
-    id: item.id,
-    cat: item.cat,
-    title: item.title,
-    rx: item.rx,
-    emoji: item.emoji || '',
-    _minhas: item._minhas || false
-  });
-  if (r && r.ok) {
-    updateSyncBadge('synced', 'salvo na nuvem');
-  } else {
-    updateSyncBadge('error', 'erro ao salvar');
-  }
+  const r = await apiPost({ action: 'save', user: 'principal', id: item.id, cat: item.cat, title: item.title, rx: item.rx, emoji: item.emoji || '', _minhas: !!item._minhas });
+  if (apiOk(r)) { setPendente(item.id, false); updateSyncBadge('synced', 'salvo na nuvem ✓ ' + horaCurta()); return true; }
+  updateSyncBadge('error', 'sem conexão — salvo só neste aparelho');
+  return false;
 }
 
 async function deleteCustomCloud(id) {
-  updateSyncBadge('syncing', 'deletando...');
-  const r = await apiPost({ action: 'delete', id: id });
-  if (r && r.ok) {
-    updateSyncBadge('synced', 'deletado da nuvem');
-  } else {
-    updateSyncBadge('error', 'erro ao deletar');
+  var del = readExtras('plantao_custom_del');
+  if (del.indexOf(id) < 0) { del.push(id); localStorage.setItem('plantao_custom_del', JSON.stringify(del)); }
+  updateSyncBadge('syncing', 'excluindo...');
+  const r = await apiPost({ action: 'delete', user: 'principal', id: id });
+  if (apiOk(r)) {
+    localStorage.setItem('plantao_custom_del', JSON.stringify(readExtras('plantao_custom_del').filter(function(x) { return x !== id; })));
+    updateSyncBadge('synced', 'excluído da nuvem ✓');
+    return true;
   }
+  updateSyncBadge('error', 'exclusão pendente (offline)');
+  return false;
+}
+async function processarExclusoesPendentes() {
+  var del = readExtras('plantao_custom_del');
+  for (var i = 0; i < del.length; i++) await deleteCustomCloud(del[i]);
+}
+
+// Gatilhos de sincronização: abertura, voltar para a aba, voltar a ficar online, a cada 3 min
+function startSync() {
+  setTimeout(syncFromCloud, 400);
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && Date.now() - _lastSync > 30000) syncFromCloud();
+  });
+  window.addEventListener('online', function() { syncFromCloud(); });
+  setInterval(function() { if (document.visibilityState === 'visible') syncFromCloud(); }, 180000);
 }
 
 function renderCustom() {
@@ -5326,8 +5777,8 @@ function renderCustom() {
     <div class="card">
       <div class="card-header" onclick="toggleCustom('${item.id}')" style="cursor:pointer;">
         <div class="card-title-wrap">
-          <span class="card-title">${item.emoji ? item.emoji + ' ' : ''}${item.title}</span>
-          <span class="card-tag tag-vo">${item.cat || 'CUSTOM'}</span>
+          <span class="card-title">${item.emoji ? escapeHtml(item.emoji) + ' ' : ''}${escapeHtml(item.title)}${item._pending ? ' <span title="Aguardando envio à nuvem" style="color:var(--warn);font-size:11px;">⏳</span>' : ''}</span>
+          <span class="card-tag tag-vo">${escapeHtml(item.cat || 'CUSTOM')}</span>
         </div>
         <div class="header-right" onclick="event.stopPropagation();">
           <button class="mini-btn" onclick="editCustom('${item.id}')">Editar</button>
@@ -5336,7 +5787,7 @@ function renderCustom() {
         </div>
       </div>
       <div class="card-body ${STATE.openCustom && STATE.openCustom[item.id] ? 'open' : ''}">
-        <div class="rx-item" style="white-space:pre-line;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.6;">${item.rx}</div>
+        <div class="rx-item" style="white-space:pre-line;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.6;">${escapeHtml(item.rx)}</div>
         <button class="copy-btn" onclick="copyCustom('${item.id}', this)">COPIAR</button>
       </div>
     </div>
@@ -5362,15 +5813,21 @@ function copyCustom(id, btn) {
 }
 
 // =================== SENHA PROTEÇÃO ===================
-// Principal usa a senha do dono; usuários dependentes usam a mesma senha de criação de usuário.
-function senhaAtual() {
-  var ativo = (typeof getActiveUser === 'function') ? getActiveUser() : 'principal';
-  return ativo === 'principal' ? 'igor123' : SENHA_NOVO_USUARIO;
+// Guardadas só como hash (SHA-256 com sal). Observação: proteção de interface, não de servidor.
+var SENHA_HASH = {
+  principal: 'b0307461e079ea017c239d73e691c0b6cf9fc684c4b293aadfb430a2849a2ee1',
+  usuario:   'b55bab14d3a8c6c172a6736e02f0b9f608cce7f83a7f51493a30d233334c593d'
+};
+function conferirSenha(s, tipo) {
+  if (s === null || s === undefined) return false;
+  return sha256hex('meddeck::' + s) === SENHA_HASH[tipo];
 }
 function pedirSenha(callback) {
   var s = prompt('🔒 Senha para edição:');
-  if (s === senhaAtual()) { callback(); }
-  else if (s !== null) { alert('❌ Senha incorreta.'); }
+  if (s === null) return;
+  var tipo = getActiveUser() === 'principal' ? 'principal' : 'usuario';
+  if (conferirSenha(s, tipo)) callback();
+  else toast('❌ Senha incorreta.', 'err');
 }
 
 function novaConduta() {
@@ -5408,8 +5865,8 @@ function showEditForm(item) {
 }
 
 function escapeHtml(s) {
-  if (!s) return '';
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  if (s === null || s === undefined || s === '') return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 async function saveEditForm(id) {
@@ -5418,15 +5875,27 @@ async function saveEditForm(id) {
   const rx = document.getElementById('ef-rx').value.trim();
   var emojiEl = document.getElementById('ef-emoji');
   var emoji = emojiEl ? emojiEl.value : '';
-  if (!title || !rx) { alert('Preencha título e prescrição.'); return; }
+  if (!title || !rx) { toast('Preencha título e prescrição.', 'err'); return; }
   const idx = CUSTOM.findIndex(c => c.id === id);
   const obj = { id, title, cat, rx, emoji: emoji };
+  if (idx >= 0 && CUSTOM[idx]._minhas) obj._minhas = true;   // mantém em Minhas
   if (idx >= 0) CUSTOM[idx] = obj;
   else CUSTOM.push(obj);
   saveCustomLocal();
   document.getElementById('editor-form-area').innerHTML = '';
   renderCustom();
-  await saveCustomCloud(obj);
+  if (obj._minhas) syncMinhasExtraDoEditor();
+  toast('✅ Conduta salva', 'ok');
+  if (getActiveUser() === 'principal') await saveCustomCloud(obj);
+}
+
+// Mantém plantao_minhas_extra (Principal) coerente com o editor
+function syncMinhasExtraDoEditor() {
+  if (getActiveUser() !== 'principal') { buildCatsMinhas(); renderMinhas(); return; }
+  localStorage.setItem('plantao_minhas_extra', JSON.stringify(CUSTOM.filter(function(c) { return c._minhas; }).map(function(c) {
+    return { id: c.id, cat: c.cat, title: c.title, rx: c.rx, emoji: c.emoji || '', _minhas: true };
+  })));
+  buildCatsMinhas(); renderMinhas();
 }
 
 async function deleteCustom(id) {
@@ -5437,17 +5906,21 @@ async function deleteCustom(id) {
     CUSTOM = CUSTOM.filter(c => c.id !== id);
     saveCustomLocal();
     renderCustom();
-    await deleteCustomCloud(id);
+    if (item._minhas) syncMinhasExtraDoEditor();
+    toast('🗑️ Conduta apagada', 'ok');
+    if (getActiveUser() === 'principal') await deleteCustomCloud(id);
   });
 }
 
 async function resetCustom() {
   pedirSenha(async function() {
-    if (!confirm('APAGAR TODAS as condutas customizadas? (nuvem e local)')) return;
-    for (const c of CUSTOM) { await deleteCustomCloud(c.id); }
+    if (!confirm('APAGAR TODAS as condutas do editor deste usuário? (nuvem e local)')) return;
+    var antigos = CUSTOM.slice();
     CUSTOM = [];
     saveCustomLocal();
     renderCustom();
+    syncMinhasExtraDoEditor();
+    if (getActiveUser() === 'principal') { for (const c of antigos) { await deleteCustomCloud(c.id); } }
   });
 }
 
@@ -5484,13 +5957,14 @@ async function importData(event) {
         CUSTOM = data.custom;
         saveCustomLocal();
         renderCustom();
-        for (const c of CUSTOM) { await saveCustomCloud(c); }
+        syncMinhasExtraDoEditor();
+        if (getActiveUser() === 'principal') { for (const c of CUSTOM) { await saveCustomCloud(c); } }
       }
       if (data.favorites) {
         STATE.favorites = data.favorites;
         renderList();
       }
-      alert('✅ Importado e sincronizado!');
+      toast('✅ Importado e sincronizado!');
     } catch (err) {
       alert('❌ Erro: ' + err.message);
     }
@@ -5511,7 +5985,7 @@ function printReceita(title, rx, opts) {
   openPrintModal(Object.assign({ title: title, rx: rx }, opts || {}));
 }
 
-function printReceitaDireto(title, rx, patientName) {
+function printReceitaDireto(title, rx, patientName, onDone) {
   const perfil = getPerfil();
   const cidade = perfil.cidade || 'Taquaritinga';
   const nome = perfil.nome || '';
@@ -5544,7 +6018,7 @@ function printReceitaDireto(title, rx, patientName) {
   area.style.display = 'block';
   // Atualizar linha do nome
   var nomeEl = area.querySelector('.upa-nome-linha');
-  if (nomeEl) nomeEl.innerHTML = 'Nome: <strong>' + nomePac + '</strong>&emsp;Data: ' + new Date().toLocaleDateString('pt-BR');
+  if (nomeEl) nomeEl.innerHTML = 'Nome: <strong>' + escapeHtml(nomePac) + '</strong>&emsp;Data: ' + new Date().toLocaleDateString('pt-BR');
   var conteudo = area.innerHTML;
   area.style.display = 'none';
   // Abrir em janela dedicada sem URL/titulo do navegador
@@ -5561,24 +6035,29 @@ function printReceitaDireto(title, rx, patientName) {
     '.upa-assinatura{border-top:1px solid #000;width:55%;padding-top:4px;text-align:center;font-size:9.5pt}' +
     '@page{size:A4;margin:0}';
   addHist(title, rx);
-  printViaIframe(css, conteudo);
+  printViaIframe(css, conteudo, onDone);
 }
 
 // Imprime via iframe oculto (sem "about:blank" e sem barra de URL/data do navegador)
-function printViaIframe(css, bodyHTML) {
-  var old = document.getElementById('__print_iframe__');
-  if (old) old.parentNode.removeChild(old);
+function printViaIframe(css, bodyHTML, onDone) {
   var iframe = document.createElement('iframe');
-  iframe.id = '__print_iframe__';
+  iframe.className = '__print_iframe__';
   iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
   document.body.appendChild(iframe);
   var doc = iframe.contentDocument || iframe.contentWindow.document;
   doc.open();
   doc.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title></title><style>' + css + '</style></head><body>' + bodyHTML + '</body></html>');
   doc.close();
+  var fim = false;
+  function terminar() {
+    if (fim) return; fim = true;
+    setTimeout(function() { if (iframe.parentNode) iframe.parentNode.removeChild(iframe); if (onDone) onDone(); }, 400);
+  }
+  try { iframe.contentWindow.addEventListener('afterprint', terminar); } catch(e) {}
   setTimeout(function() {
-    try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch(e) { console.error(e); }
-    setTimeout(function() { if (iframe.parentNode) iframe.parentNode.removeChild(iframe); }, 1000);
+    try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch(e) { console.error(e); terminar(); }
+    // segurança: se o navegador não disparar afterprint
+    setTimeout(terminar, 90000);
   }, 300);
 }
 
@@ -5613,13 +6092,10 @@ function pmConfirmar() {
   var cid = document.getElementById('pm-cid').value.trim();
   var title = PM_CTX.title || 'Receita';
   fecharPrintModal();
-  printReceitaDireto(title, rx, nome);
-  if (atestOn) {
-    setTimeout(function() {
-      var hoje = new Date();
-      printAtestadoComDados({ nome: nome, cpf: '', dias: dias, cid: cid, obs: '', dia: hoje.getDate(), mes: hoje.getMonth() + 1, ano: hoje.getFullYear() });
-    }, 900);
-  }
+  printReceitaDireto(title, rx, nome, atestOn ? function() {
+    var hoje = new Date();
+    printAtestadoComDados({ nome: nome, cpf: '', dias: dias, cid: cid, obs: '', dia: hoje.getDate(), mes: hoje.getMonth() + 1, ano: hoje.getFullYear() });
+  } : null);
 }
 function pmSalvarMinhas() {
   var rx = document.getElementById('pm-rx').value;
@@ -5646,7 +6122,7 @@ function confirmarSaveMin() {
   pedirSenha(function() {
     salvarCondutaMinhas('cm_' + Date.now(), title, cat, rx, '');
     fecharSaveMin();
-    alert('✅ Salvo em Minhas — categoria "' + cat + '".');
+    toast('✅ Salvo em Minhas — categoria "' + cat + '".');
   });
 }
 
@@ -5673,36 +6149,21 @@ function salvarCondutaMinhas(id, title, cat, rx, emoji) {
     var k = ex.findIndex(function(e) { return e.id === id; });
     if (k >= 0) ex[k] = obj; else ex.push(obj);
     localStorage.setItem(key, JSON.stringify(ex));
+    touchDep(active);
   }
   buildCatsMinhas();
   renderMinhas();
 }
 
 // =================== USUÁRIOS (dependentes) ===================
-// Senha de criação de usuário — Asclépio, deus grego da medicina (símbolo do bastão médico)
-var SENHA_NOVO_USUARIO = 'asclepio';
 
 function readExtras(key) {
   try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) { return []; }
 }
 function getUsers() { return readExtras('plantao_users'); }
 function saveUsers(u) {
-  try { localStorage.setItem('plantao_users', JSON.stringify(u)); } catch(e){}
-  // Lista de usuários fica sempre no espaço do Principal
-  try {
-    if (typeof apiPost === 'function') {
-      apiPost({ action: 'saveUsers', data: u, user: 'principal' });
-    }
-  } catch(e) {}
-}
-async function carregarUsuariosDaNuvem() {
-  try {
-    var r = await apiCall({ action: 'getUsers', user: 'principal' });
-    if (r && r.ok && Array.isArray(r.data) && r.data.length) {
-      localStorage.setItem('plantao_users', JSON.stringify(r.data));
-      renderUserBar();
-    }
-  } catch(e) {}
+  try { localStorage.setItem('plantao_users', JSON.stringify(u)); } catch(e) {}
+  kvTouch('users');   // lista de usuários sincronizada entre PCs
 }
 function getActiveUser() { return localStorage.getItem('plantao_active_user') || 'principal'; }
 function setActiveUser(id) { try { localStorage.setItem('plantao_active_user', id); } catch(e){} }
@@ -5795,6 +6256,7 @@ function renomearUsuario() {
   if (!novo || !novo.trim()) return;
   u.name = novo.trim();
   saveUsers(users);
+  toast('✅ Renomeado', 'ok');
   renderUserBar(); renderUserBanner();
 }
 
@@ -5814,6 +6276,7 @@ function novoExameUsuario() {
   var lista = getExamesUsuario(id);
   lista.push({ id: 'ex_' + Date.now(), name: nome.trim().toUpperCase(), text: texto.trim() });
   try { localStorage.setItem(examesKey(id), JSON.stringify(lista)); } catch(e) {}
+  touchDep(id);
   renderUserExames(); renderUserBanner();
 }
 function editarExameUsuario(exId) {
@@ -5825,6 +6288,7 @@ function editarExameUsuario(exId) {
   if (texto === null) return;
   ex.text = texto.trim();
   try { localStorage.setItem(examesKey(uid), JSON.stringify(lista)); } catch(e) {}
+  touchDep(uid);
   renderUserExames();
 }
 function removerExameUsuario(exId) {
@@ -5834,6 +6298,7 @@ function removerExameUsuario(exId) {
   if (!ex || !confirm('Excluir o exame "' + ex.name + '"?')) return;
   lista = lista.filter(function(e){ return e.id !== exId; });
   try { localStorage.setItem(examesKey(uid), JSON.stringify(lista)); } catch(e) {}
+  touchDep(uid);
   renderUserExames(); renderUserBanner();
 }
 function copiarExameUsuario(exId, btn) {
@@ -5882,30 +6347,33 @@ function renderUserExames() {
 function novoUsuario() {
   var s = prompt('🔒 Senha para criar novo usuário:');
   if (s === null) return;
-  if (s !== SENHA_NOVO_USUARIO) { alert('❌ Senha incorreta.'); return; }
+  if (!conferirSenha(s, 'usuario')) { toast('❌ Senha incorreta.', 'err'); return; }
   var nome = prompt('Nome do novo usuário (dependente):');
   if (!nome || !nome.trim()) return;
   var users = getUsers();
   var id = 'u_' + Date.now();
   users.push({ id: id, name: nome.trim() });
   saveUsers(users);
+  kvTouch('dep_' + id);
   setActiveUser(id);
   renderUserBar(); renderUserBanner(); renderUserExames(); recarregarEditorUsuario(); buildCatsMinhas(); renderMinhas(); animarTrocaUsuario();
-  alert('✅ Usuário "' + nome.trim() + '" criado!\nEle vê as suas condutas (Principal) + as próprias.');
+  toast('✅ Usuário "' + nome.trim() + '" criado — vê as condutas do Principal + as próprias.', 'ok');
 }
 function removerUsuario(id) {
   var u = getUsers().find(function(x){ return x.id === id; });
   if (!u) return;
   var s = prompt('🔒 Senha para remover "' + u.name + '":');
   if (s === null) return;
-  if (s !== SENHA_NOVO_USUARIO) { alert('❌ Senha incorreta.'); return; }
+  if (!conferirSenha(s, 'usuario')) { toast('❌ Senha incorreta.', 'err'); return; }
   if (!confirm('Remover "' + u.name + '" e TODAS as condutas próprias dele? (não afeta as do Principal)')) return;
-  saveUsers(getUsers().filter(function(x){ return x.id !== id; }));
   try { localStorage.removeItem(minhasKey(id)); } catch(e){}
   try { localStorage.removeItem(customKey(id)); } catch(e){}
   try { localStorage.removeItem(examesKey(id)); } catch(e){}
+  kvTouch('dep_' + id);   // sobe vazio para limpar nos outros PCs
+  saveUsers(getUsers().filter(function(x){ return x.id !== id; }));
   if (getActiveUser() === id) setActiveUser('principal');
   renderUserBar(); renderUserBanner(); renderUserExames(); recarregarEditorUsuario(); buildCatsMinhas(); renderMinhas(); animarTrocaUsuario();
+  toast('Usuário removido', 'ok');
 }
 
 // Busca uma conduta em Minhas (embutidas + extras salvas pelo usuário)
@@ -6037,7 +6505,7 @@ function getComboText() {
 
 function combineCopy() {
   const txt = getComboText();
-  navigator.clipboard.writeText(txt).then(() => alert('✅ ' + STATE.combo.length + ' condutas copiadas.'));
+  navigator.clipboard.writeText(txt).then(() => toast('✅ ' + STATE.combo.length + ' condutas copiadas.'));
 }
 
 function combinePrint() {
@@ -6072,7 +6540,7 @@ const DATA_PED = [
     doses:[{med:'Cefalexina', mgkg:12.5, conc:50, unit:'ml', freq:'6/6h', max:500, obs:'50 mg/kg/dia ÷ 4 doses. 7-10 dias'}] },
   { id:'ped4', cat:'ATB Pediátrico', tag:'AZITROMICINA', tagClass:'tag-vo',
     title:'Azitromicina suspensão 200mg/5ml',
-    doses:[{med:'Azitromicina', mgkg:10, conc:40, unit:'ml', freq:'1x/dia', max:500, obs:'10 mg/kg/dia dose única por 5 dias'}] },
+    doses:[{med:'Azitromicina', mgkg:10, conc:40, unit:'ml', freq:'1x/dia', max:500, obs:'10 mg/kg no 1º dia, depois 5 mg/kg/dia do 2º ao 5º (ou 10 mg/kg/dia por 3 dias). Máx 500mg/dia. Cálculo = dose do 1º dia'}] },
   { id:'ped5', cat:'ATB Pediátrico', tag:'BACTRIM', tagClass:'tag-vo',
     title:'SMX-TMP suspensão 200+40mg/5ml (Bactrim)',
     doses:[{med:'TMP', mgkg:4, conc:8, unit:'ml', freq:'12/12h', max:160, obs:'TMP 8mg/kg/dia ÷ 2 doses = 4mg/kg/dose (Nelson 21ª/UpToDate). 7-10 dias'}] },
@@ -6082,13 +6550,13 @@ const DATA_PED = [
 
   { id:'ped7', cat:'Analgésico Pediátrico', tag:'DIPIRONA', tagClass:'tag-vo',
     title:'Dipirona gotas 500mg/ml',
-    doses:[{med:'Dipirona', mgkg:25, conc:500, unit:'gt', freq:'6/6h', max:1000, obs:'1 gota/kg por dose (10-12mg/kg). Máx 200mg ou 20 gotas/dose. 20 gotas = 1ml'}] },
+    doses:[{med:'Dipirona', mgkg:25, conc:500, gpm:20, unit:'gt', freq:'6/6h', max:1000, obs:'1 gota/kg = 25 mg/kg por dose (500mg/ml, 20 gotas = 1ml). Faixa usual 10-25 mg/kg/dose. Máx 1g (40 gotas)/dose'}] },
   { id:'ped8', cat:'Analgésico Pediátrico', tag:'PARACETAMOL', tagClass:'tag-vo',
     title:'Paracetamol gotas 200mg/ml',
-    doses:[{med:'Paracetamol', mgkg:10, conc:200, unit:'gt', freq:'6/6h', max:750, obs:'10-15 mg/kg por dose. 1 gota = 5mg. Máx 750mg/dose'}] },
+    doses:[{med:'Paracetamol', mgkg:10, conc:200, unit:'gt', freq:'6/6h', max:750, obs:'10-15 mg/kg por dose, até 5x/dia. Máx 750mg/dose. Nº de gotas/ml varia por fabricante — conferir no frasco'}] },
   { id:'ped9', cat:'Analgésico Pediátrico', tag:'IBUPROFENO', tagClass:'tag-vo',
     title:'Ibuprofeno gotas 50mg/ml',
-    doses:[{med:'Ibuprofeno', mgkg:7, conc:50, unit:'gt', freq:'8/8h', max:400, obs:'5-10 mg/kg por dose. Não usar <6m. Máx 35 gotas/dose'}] },
+    doses:[{med:'Ibuprofeno', mgkg:7, conc:50, unit:'gt', freq:'8/8h', max:400, obs:'5-10 mg/kg por dose. Não usar <6m. Máx 400mg/dose. Nº de gotas/ml varia por fabricante (10-20) — conferir no frasco'}] },
 
   { id:'ped10', cat:'Resp. Pediátrico', tag:'PREDNISOLONA', tagClass:'tag-vo',
     title:'Prednisolona suspensão 3mg/ml',
@@ -6112,7 +6580,7 @@ const DATA_PED = [
     doses:[{med:'Diazepam', mgkg:0.3, conc:5, unit:'ml', freq:'dose única', max:10, obs:'0,3-0,5 mg/kg IV ou retal. Máx 10mg. Repetir após 5 min se persistir'}] },
   { id:'ped16', cat:'Emergência Pediátrica', tag:'ADRENALINA', tagClass:'tag-emerg',
     title:'Adrenalina PCR pediátrica',
-    doses:[{med:'Adrenalina', mgkg:0.01, conc:1, unit:'ml', freq:'3-5min', max:1, obs:'0,01 mg/kg IV/IO (1:10.000). Diluir 1ml em 9ml AD = 0,1mg/ml. Dose prática: Peso×0,1ml'}] },
+    doses:[{med:'Adrenalina', mgkg:0.01, conc:0.1, unit:'ml', freq:'3-5min', max:1, obs:'0,01 mg/kg IV/IO. Volume calculado JÁ DILUÍDO: 1ml (1mg) + 9ml AD = 0,1mg/ml → Peso×0,1ml. Máx 1mg (10ml)'}] },
   { id:'ped17', cat:'Emergência Pediátrica', tag:'MIDAZOLAM', tagClass:'tag-emerg',
     title:'Midazolam — Sedação/convulsão',
     doses:[{med:'Midazolam', mgkg:0.2, conc:5, unit:'ml', freq:'dose única', max:10, obs:'0,2 mg/kg IM/IV (amp 15mg/3ml = 5mg/ml). Máx 10mg. Alternativa: 0,3mg/kg intranasal'}] },
@@ -6167,7 +6635,7 @@ const DATA_PED = [
     doses:[{med:'Amiodarona', mgkg:5, conc:50, unit:'ml', freq:'PCR', max:300, obs:'5 mg/kg IV/IO em bolus na PCR (FV/TV sem pulso). Máx 300mg. Repetir até 3x'}] },
   { id:'ped31', cat:'Emergência Pediátrica', tag:'ATROPINA', tagClass:'tag-emerg',
     title:'Atropina 0,25mg/ml — Bradicardia',
-    doses:[{med:'Atropina', mgkg:0.02, conc:0.25, unit:'ml', freq:'dose única', max:0.5, obs:'0,02 mg/kg IV. Mín 0,1mg. Máx 0,5mg/dose. Repetir 1x'}] },
+    doses:[{med:'Atropina', mgkg:0.02, conc:0.25, unit:'ml', freq:'dose única', max:0.5, min:0.1, obs:'0,02 mg/kg IV. Mín 0,1mg. Máx 0,5mg/dose. Repetir 1x'}] },
 
   // ===== ASMA GRAVE =====
   { id:'ped32', cat:'Resp. Pediátrico', tag:'SULFATO MG', tagClass:'tag-iv',
@@ -6253,6 +6721,7 @@ function buildCatsRx() {
   });
   initDrag(el, CATS_RX, function(arr) {
     localStorage.setItem('plantao_cats_rx_order', JSON.stringify(arr));
+    buildCatsRx();
   });
 }
 
@@ -6374,21 +6843,26 @@ function buildCatsPed() {
   });
   initDrag(el, CATS_PED, function(arr) {
     localStorage.setItem('plantao_cats_ped_order', JSON.stringify(arr));
+    buildCatsPed();
   });
 }
 
+function fmtNum(x, dec) { return Number(Number(x).toFixed(dec)).toString().replace('.', ','); }
+function fmtMl(ml) { return fmtNum(ml, ml < 1 ? 2 : 1); }
 function calcPedDose(d, peso) {
   if (!peso || !d.mgkg) return null;
   let dose = peso * d.mgkg;
   if (d.max && dose > d.max) dose = d.max;
+  if (d.min && dose < d.min) dose = d.min;
+  var mg = dose < 1 ? fmtNum(dose, 3) : fmtNum(dose, dose < 10 ? 1 : 0);
   if (d.unit === 'gt') {
-    const gotas = Math.round(dose * 20 / d.conc);
-    return `<strong>${gotas} gotas</strong> por dose`;
+    var ml = dose / d.conc, gpm = d.gpm || 20;
+    var gotas = Math.round(ml * gpm);
+    return `<strong>${gotas} gotas</strong> (${mg} mg = ${fmtMl(ml)} ml${d.gpm ? '' : ' · considerando 20 gt/ml — conferir frasco'}) por dose`;
   } else if (d.unit === 'ml' && d.conc) {
-    const ml = (dose / d.conc).toFixed(1);
-    return `<strong>${ml} ml</strong> por dose`;
+    return `<strong>${fmtMl(dose / d.conc)} ml</strong> (${mg} mg) por dose`;
   } else if (d.unit === 'mg') {
-    return `<strong>${dose.toFixed(0)} mg</strong> por dose`;
+    return `<strong>${mg} mg</strong> por dose`;
   }
   return null;
 }
@@ -6486,7 +6960,10 @@ function printAtestado() {
     mes: parseInt(document.getElementById('at-mes').value),
     ano: parseInt(document.getElementById('at-ano').value)
   };
-  if (!d.dias) { alert('Preencha os dias de afastamento.'); return; }
+  if (!d.dias) { toast('Preencha os dias de afastamento.', 'err'); return; }
+  var dt = new Date(d.ano, d.mes - 1, d.dia);
+  if (dt.getMonth() !== d.mes - 1 || dt.getDate() !== d.dia) { toast('Data inválida (' + d.dia + '/' + d.mes + '/' + d.ano + ').', 'err'); return; }
+  if (!(parseInt(d.dias) > 0)) { toast('Dias de afastamento inválido.', 'err'); return; }
   printAtestadoComDados(d);
 }
 
@@ -6601,26 +7078,20 @@ var efToggleMap = {
   'ef-hidra':   { czId:'hid-cz2',   key:'hidra',  tTrue:'HIDRATADO(A)',  tFalse:'DESIDRATADO(A)',  labelT:'Hidratado(a)',   labelF:'Desidratado(a)' },
   'ef-ict':     { czId:'ict-cz2',   key:'ict',    tTrue:'ANICTÉRICO(A)', tFalse:'ICTÉRICO(A)',     labelT:'Anictérico(a)', labelF:'Ictérico(a)', inverted:true },
   'ef-cia':     { czId:'cia-cz2',   key:'cia',    tTrue:'ACIANÓTICO(A)', tFalse:'CIANÓTICO(A)',    labelT:'Acianótico(a)', labelF:'Cianótico(a)', inverted:true },
-  'ef-mmii':    { czId:'mmii-cz2',  key:'mmii',   tTrue:'BEM PERFUNDIDOS, S/ EDEMAS, PULSOS SIMÉTRICOS', tFalse:'EDEMA PRESENTE', labelT:'S/ edema, bem perfundidos', labelF:'Edema presente', inverted:true }
+  'ef-mmii':    { czId:'mmii-cz2',  key:'mmii',   tTrue:'BEM PERFUNDIDOS, S/ EDEMAS, PULSOS SIMÉTRICOS', tFalse:'EDEMA PRESENTE', labelT:'S/ edema, bem perfundidos', labelF:'Edema presente' }
 };
 
 function efToggleCz(el, elId, czId, tT, tF) {
   var cfg = efToggleMap[elId];
   if (!cfg) return;
-  var inverted = cfg.inverted;
   efState[cfg.key] = !efState[cfg.key];
-  var isPositive = inverted ? !efState[cfg.key] : efState[cfg.key];
-  el.textContent = efState[cfg.key] ? cfg.labelT : cfg.labelF;
-  if (isPositive) { el.classList.add('on'); el.classList.remove('on-w'); }
-  else { el.classList.remove('on'); el.classList.add('on-w'); }
+  // inverted (icterícia/cianose): estado true = ACHADO PRESENTE. Demais: true = normal.
+  var normal = cfg.inverted ? !efState[cfg.key] : efState[cfg.key];
+  el.textContent = normal ? cfg.labelT : cfg.labelF;
+  el.classList.toggle('on', normal);
+  el.classList.toggle('on-w', !normal);
   var cz = document.getElementById(czId);
-  if (cz) { cz.classList.toggle('hidden', efState[cfg.key] === (inverted ? true : true)); 
-    // mostra cruzes se estado negativo (descorado, desidratado, ictérico, etc.)
-    var showCz = inverted ? efState[cfg.key] === false : efState[cfg.key] === false;
-    if (inverted) showCz = efState[cfg.key] === false; // ict=false = ictérico = mostrar cruzes
-    else showCz = efState[cfg.key] === false; // corado=false = descorado = mostrar cruzes
-    cz.classList.toggle('hidden', !showCz);
-  }
+  if (cz) cz.classList.toggle('hidden', normal);   // cruzes só quando alterado
 }
 
 // Simplificado: toggle direto por chave
@@ -6741,7 +7212,7 @@ function gerarEcopiarEF(btn) {
   ['db','mu','gi','bl','ro','ps'].forEach(function(k) {
     sinaisArr.push(efSinaisMap[k][efState[k] ? 0 : 1]);
   });
-  abdParts.push(sinaisArr.join(', ') + '.');
+  abdParts.push(sinaisArr.join(', '));
   
   var abd = 'ABD: ' + abdParts.join(', ') + '.';
   
@@ -6780,7 +7251,7 @@ function renderCondutaModelBtns() {
     var emj = m.emoji ? (m.emoji + ' ') : '';
     return '<div class="draggable-item" draggable="true" data-idx="' + i + '" data-type="cond" style="display:flex;align-items:center;gap:2px;">' +
       '<span style="color:var(--txt-4);font-size:12px;cursor:grab;padding:0 4px;" title="Arrastar">⠿</span>' +
-      '<button class="anam-btn" style="border-left-color:var(--vital);" data-cid="' + m.id + '" data-action="open">' + emj + m.name + '</button>' +
+      '<button class="anam-btn" style="border-left-color:var(--vital);" data-cid="' + m.id + '" data-action="open">' + escapeHtml(emj + m.name) + '</button>' +
       '<button style="background:none;border:none;color:var(--pulse);cursor:pointer;font-size:14px;padding:0 4px;" data-cid="' + m.id + '" data-action="del" title="Excluir">✕</button>' +
       '</div>';
   }).join('');
@@ -6794,12 +7265,13 @@ function renderCondutaModelBtns() {
     CONDUTA_MODELS = newArr;
     localStorage.setItem('plantao_conduta_models', JSON.stringify(CONDUTA_MODELS));
     renderCondutaModelBtns();
+    syncCondutaToCloud();
   });
 
   boxes.innerHTML = CONDUTA_MODELS.map(function(m) {
     return '<div class="anam-box" id="conduta-model-' + m.id + '" style="border-color:var(--vital);box-shadow:0 4px 20px rgba(0,232,150,0.1);">' +
       '<button class="anam-copy" data-cid="' + m.id + '" data-action="copy">Copiar</button>' +
-      m.text +
+      '<div style="white-space:pre-wrap;">' + escapeHtml(m.text) + '</div>' +
       '</div>';
   }).join('');
   boxes.querySelectorAll('[data-action="copy"]').forEach(function(btn) {
@@ -7262,11 +7734,9 @@ function saveCondutaModel() {
     CUSTOM.push(customItem);
     saveCustomLocal();
     renderCustom();
-    // Salvar também em Minhas
-    var extras = JSON.parse(localStorage.getItem('plantao_minhas_extra') || '[]');
-    extras.push({ id: id, cat: 'CONDUTA', title: nome, rx: texto, emoji: emoji, _minhas: true });
-    localStorage.setItem('plantao_minhas_extra', JSON.stringify(extras));
-    saveCustomCloud({ id: id, title: nome, cat: 'CONDUTA', rx: texto, emoji: emoji, _minhas: true });
+    syncMinhasExtraDoEditor();
+    if (getActiveUser() === 'principal') saveCustomCloud(customItem);
+    toast('✅ Modelo de conduta salvo', 'ok');
     buildCatsMinhas();
     renderMinhas();
     document.getElementById('conduta-editor-nome').value = '';
@@ -7300,6 +7770,7 @@ function deleteCondutaModel(id) {
     CONDUTA_MODELS = CONDUTA_MODELS.filter(function(m) { return m.id !== id; });
     localStorage.setItem('plantao_conduta_models', JSON.stringify(CONDUTA_MODELS));
     renderCondutaModelBtns();
+    syncCondutaToCloud();
   });
 }
 
@@ -7337,6 +7808,7 @@ function calcGaso() {
   var hco3 = parseFloat(document.getElementById('g-hco3').value);
   var po2 = parseFloat(document.getElementById('g-po2').value);
   var fio2 = parseFloat(document.getElementById('g-fio2').value) || 21;
+  if (fio2 > 0 && fio2 <= 1) fio2 = fio2 * 100;   // aceita 0,21 ou 21
   var na = parseFloat(document.getElementById('g-na').value);
   var el = document.getElementById('g-result');
   if (!ph || !co2 || !hco3) { el.innerHTML = 'Preencha pH, PaCO₂ e HCO₃'; return; }
@@ -7386,18 +7858,21 @@ function calcGaso() {
     if (comp) lines.push(comp);
   }
 
-  // 4. Anion Gap
-  if (na) {
-    var ag = na - (parseFloat(document.getElementById('ag-cl') && document.getElementById('ag-cl').value || 0) + hco3);
-    var ag2 = na - hco3 - 24; // estimativa sem Cl
-    lines.push('Ânion Gap estimado: ~' + (na - hco3 - 24).toFixed(0) + ' mEq/L (sem Cl⁻)');
+  // 4. Anion Gap (precisa de Na e Cl)
+  var clG = parseFloat((document.getElementById('g-cl') || {}).value);
+  if (na && clG) {
+    var agG = na - (clG + hco3);
+    var agTxt = agG > 12 ? ' — <span style="color:var(--warn)">elevado</span>' : agG < 8 ? ' — baixo' : ' — normal';
+    lines.push('Ânion Gap: <strong>' + agG.toFixed(0) + '</strong> mEq/L' + agTxt + (agG > 12 && distAcBas === 'ACIDOSE' ? ' · Δ/Δ: ' + ((agG - 12) / Math.max(0.1, 24 - hco3)).toFixed(1) : ''));
+  } else if (na) {
+    lines.push('<span style="color:var(--txt-3)">Ânion Gap: informe também o Cl⁻</span>');
   }
 
   // 5. Oxigenação
   if (po2 && fio2) {
     var pafi = po2 / (fio2 / 100);
     var pafiStr = pafi.toFixed(0);
-    var pafiCls = pafi < 200 ? '<span style="color:var(--pulse)">SDRA grave</span>' : pafi < 300 ? '<span style="color:var(--warn)">SDRA moderada</span>' : pafi < 400 ? '<span style="color:var(--warn)">comprometida</span>' : '<span style="color:var(--vital)">normal</span>';
+    var pafiCls = pafi <= 100 ? '<span style="color:var(--pulse)">≤100 — grave (se SDRA)</span>' : pafi <= 200 ? '<span style="color:var(--pulse)">101-200 — moderada (se SDRA)</span>' : pafi <= 300 ? '<span style="color:var(--warn)">201-300 — leve (se SDRA)</span>' : pafi < 400 ? '<span style="color:var(--warn)">levemente reduzida</span>' : '<span style="color:var(--vital)">normal</span>';
     lines.push('PaFi: <strong>' + pafiStr + '</strong> — ' + pafiCls);
     if (fio2 === 21) {
       var aa = (713 * 0.21) - (co2 / 0.8) - po2;
@@ -7444,6 +7919,7 @@ function calcPlantao() {
   var mins = duracao % 60;
 
   el.className = 'result';
+  nome1 = escapeHtml(nome1); nome2 = escapeHtml(nome2);
   el.innerHTML = '<strong>' + nome1 + '</strong>: ' + inicio + ' → ' + toHHMM(meioMin) + '<br>' +
     '<strong>' + nome2 + '</strong>: ' + toHHMM(meioMin) + ' → ' + fim + '<br>' +
     '<span style="font-size:12px;color:var(--txt-2)">Duração total: ' + horas + 'h' + (mins ? mins + 'min' : '') + ' | Cada um: ' + Math.floor(metade/60) + 'h' + (metade%60 ? (metade%60) + 'min' : '') + '</span>';
@@ -7518,28 +7994,52 @@ function calcDosePedItem(linha, peso) {
   return result;
 }
 
+// Concentração (mg/ml) lida da linha do medicamento: "250MG/5ML", "4 MG/ML", "200+40MG/5ML" (pega o 2º para Bactrim)
+function lerConcentracao(lu, segundo) {
+  var m = lu.match(/(\d+(?:[.,]\d+)?)\s*(?:MG)?\s*\+\s*(\d+(?:[.,]\d+)?)\s*MG\s*\/\s*(\d+(?:[.,]\d+)?)?\s*ML/);
+  if (m) { var a = parseFloat((segundo ? m[2] : m[1]).replace(',', '.')), v = parseFloat((m[3] || '1').replace(',', '.')); return a / v; }
+  m = lu.match(/(\d+(?:[.,]\d+)?)\s*MG\s*\/\s*(\d+(?:[.,]\d+)?)?\s*ML/);
+  if (m) return parseFloat(m[1].replace(',', '.')) / parseFloat((m[2] || '1').replace(',', '.'));
+  return 0;
+}
+// Nº de doses/dia lido da linha TOMAR: "8/8 HORAS" → 3, "12/12H" → 2, "1X AO DIA" → 1
+function lerDosesDia(lu, padrao) {
+  var m = lu.match(/(\d+)\s*\/\s*(\d+)\s*H/);
+  if (m && m[1] === m[2] && parseInt(m[1]) > 0) return Math.round(24 / parseInt(m[1]));
+  if (/\b1\s*X\b|1 VEZ|UMA VEZ/.test(lu)) return 1;
+  if (/\b2\s*X\b|2 VEZES/.test(lu)) return 2;
+  if (/\b3\s*X\b|3 VEZES/.test(lu)) return 3;
+  return padrao;
+}
+function arred(x, passo) { return Math.round(x / passo) * passo; }
+function mlTxt(x) { return String(x).replace('.', ','); }
+
 function calcDoseMinhas(itemId) {
   var item = findMinha(itemId);
   if (!item) return;
   var pesoEl = document.getElementById('peso-min-' + itemId);
   var rxEl = document.getElementById('rx-min-' + itemId);
   if (!pesoEl || !rxEl) return;
-  var peso = parseFloat(pesoEl.value);
+  var peso = parseFloat(String(pesoEl.value).replace(',', '.'));
   var rxBase = getRxForItem(item);
   if (!peso || peso <= 0) { rxEl.textContent = rxBase; return; }
 
-  var txt = rxBase;
-  var up = txt.toUpperCase();
+  // 1. Linhas por faixa de peso ("≤15KG: ...", ">15KG: ...") — mantém só a que vale para este peso
+  var reFaixa = /^\s*(≤|<=|<|≥|>=|>)\s*(\d+(?:[.,]\d+)?)\s*KG\s*:\s*/i;
+  var linhas = rxBase.split('\n').filter(function(l) {
+    var m = l.match(reFaixa); if (!m) return true;
+    var lim = parseFloat(m[2].replace(',', '.'));
+    switch (m[1]) { case '≤': case '<=': return peso <= lim; case '<': return peso < lim; case '≥': case '>=': return peso >= lim; case '>': return peso > lim; }
+    return true;
+  }).map(function(l) { return l.replace(reFaixa, ''); });
 
-  // Processar cada bloco de medicamento
-  // Estratégia: substituir números de gotas/ml nas linhas TOMAR baseado no med anterior
-
-  var linhas = txt.split('\n');
-  var medAtual = '';
+  // 2. Recalcula cada linha TOMAR/USAR conforme o medicamento do item atual
+  var medAtual = '', conc = 0, concTmp = 0;
   var resultado = linhas.map(function(linha) {
     var lu = linha.toUpperCase();
-
-    // Detectar qual medicamento é essa linha
+    // Novo item numerado ("2) ...") zera o medicamento anterior
+    if (/^\s*\d+\s*[\)\.\-–]/.test(linha)) { medAtual = ''; conc = 0; }
+    var achou = true;
     if (lu.includes('DIPIRONA') && lu.includes('MG/ML')) medAtual = 'dipirona';
     else if (lu.includes('CETOPROFENO') || lu.includes('CETOTPROFENO')) medAtual = 'cetoprofeno';
     else if (lu.includes('SEKI')) medAtual = 'seki';
@@ -7554,62 +8054,43 @@ function calcDoseMinhas(itemId) {
     else if (lu.includes('LORATADINA') && lu.includes('MG/ML')) medAtual = 'loratadina';
     else if (lu.includes('FLORATIL')) medAtual = 'floratil';
     else if (lu.includes('ZINCO')) medAtual = 'zinco';
+    else achou = false;
+    if (achou) { conc = lerConcentracao(lu, false); concTmp = lerConcentracao(lu, true); }
 
-    // Linha de TOMAR — calcular dose
-    if (lu.includes('TOMAR') || lu.includes('USAR') || lu.includes('APLICAR')) {
-      var novaLinha = linha;
-      switch(medAtual) {
-        case 'dipirona':
-          var g = Math.min(Math.round(peso), 40);
-          novaLinha = linha.replace(/\d+\s*GOTAS/gi, g + ' GOTAS');
-          break;
-        case 'cetoprofeno':
-          var g2 = Math.round(peso * 1);
-          novaLinha = linha.replace(/\d+\s*GOTAS/gi, g2 + ' GOTAS');
-          break;
-        case 'seki':
-          var ml = peso < 15 ? 5 : 10;
-          novaLinha = linha.replace(/\d+(?:[,\.]\d+)?\s*ML/gi, ml + ' ML');
-          break;
-        case 'bromoprida':
-          var g3 = Math.round(peso * 1);
-          novaLinha = linha.replace(/\d+\s*GOTAS/gi, g3 + ' GOTAS');
-          break;
-        case 'prednisolona':
-          var ml2 = Math.max(1, Math.round((peso / 3) * 2) / 2);
-          novaLinha = linha.replace(/\d+(?:[,\.]\d+)?\s*ML/gi, ml2 + ' ML');
-          break;
-        case 'nimesulida':
-          var g4 = Math.round(peso * 2);
-          novaLinha = linha.replace(/\d+\s*GOTAS/gi, g4 + ' GOTAS');
-          break;
-        case 'ondansetrona':
-          // ≤15kg → 5ml | >15kg → 10ml (sem cálculo por peso, regra fixa)
-          var mlOnd = peso <= 15 ? 5 : 10;
-          novaLinha = linha.replace(/\d+(?:[,.]\d+)?\s*ML/gi, mlOnd + ' ML');
-          break;
-        case 'amoxicilina':
-          var ml4 = Math.max(1, Math.round((peso * 25 / 50) * 2) / 2);
-          novaLinha = linha.replace(/\d+(?:[,\.]\d+)?\s*ML/gi, ml4 + ' ML');
-          break;
-        case 'cefalexina':
-          var ml5 = Math.max(1, Math.round((peso * 25 / 50) * 2) / 2);
-          novaLinha = linha.replace(/\d+(?:[,\.]\d+)?\s*ML/gi, ml5 + ' ML');
-          break;
-        case 'azitromicina':
-          var ml6 = Math.max(1, Math.round((peso * 10 / 40) * 2) / 2);
-          novaLinha = linha.replace(/\d+(?:[,\.]\d+)?\s*ML/gi, ml6 + ' ML');
-          break;
-        case 'bactrim':
-          var ml7 = Math.max(1, Math.round((peso * 0.5) * 2) / 2);
-          novaLinha = linha.replace(/\d+(?:[,\.]\d+)?\s*ML/gi, ml7 + ' ML');
-          break;
-        case 'loratadina':
-          var ml8 = peso <= 30 ? 5 : 10;
-          novaLinha = linha.replace(/\d+(?:[,\.]\d+)?\s*ML/gi, ml8 + ' ML');
-          break;
-      }
-      return novaLinha;
+    if (!(lu.includes('TOMAR') || lu.includes('USAR') || lu.includes('APLICAR'))) return linha;
+    var reMl = /\d+(?:[,\.]\d+)?\s*ML/i, reGt = /\d+\s*GOTAS/i;
+    var nd, mg, ml;
+    switch (medAtual) {
+      case 'dipirona':      // 500 mg/ml: 1 gota/kg (25 mg/kg), máx 40 gotas (1 g)
+        return linha.replace(reGt, Math.min(Math.round(peso), 40) + ' GOTAS');
+      case 'cetoprofeno':   // 20 mg/ml: 1 gota/kg (1 mg/kg), máx 50 gotas
+        return linha.replace(reGt, Math.min(Math.round(peso), 50) + ' GOTAS');
+      case 'seki':
+        return linha.replace(reMl, (peso < 15 ? 5 : 10) + ' ML');
+      case 'bromoprida':    // 4 mg/ml: 1 gota/kg, máx 60 gotas (~10 mg)
+        return linha.replace(reGt, Math.min(Math.round(peso), 60) + ' GOTAS');
+      case 'nimesulida':    // 50 mg/ml: 1 gota/kg = 2,5 mg/kg/dose 12/12h (5 mg/kg/dia), máx 40 gotas (100 mg)
+        return linha.replace(reGt, Math.min(Math.round(peso), 40) + ' GOTAS');
+      case 'prednisolona':  // 1 mg/kg/dia, máx 40 mg
+        mg = Math.min(peso * 1, 40); ml = Math.max(1, arred(mg / (conc || 3), 0.5));
+        return linha.replace(reMl, mlTxt(ml) + ' ML');
+      case 'ondansetrona':  // 0,15 mg/kg/dose, máx 4 mg (<40 kg) / 8 mg (≥40 kg)
+        mg = Math.min(peso * 0.15, peso >= 40 ? 8 : 4); ml = Math.max(0.5, arred(mg / (conc || 0.8), 0.5));
+        return linha.replace(reMl, mlTxt(ml) + ' ML');
+      case 'amoxicilina':   // 50 mg/kg/dia ÷ nº de doses, máx 1,5 g/dia
+        nd = lerDosesDia(lu, 3); mg = Math.min(peso * 50, 1500) / nd; ml = Math.max(1, arred(mg / (conc || 50), 0.5));
+        return linha.replace(reMl, mlTxt(ml) + ' ML');
+      case 'cefalexina':    // 50 mg/kg/dia ÷ nº de doses, máx 2 g/dia
+        nd = lerDosesDia(lu, 4); mg = Math.min(peso * 50, 2000) / nd; ml = Math.max(1, arred(mg / (conc || 50), 0.5));
+        return linha.replace(reMl, mlTxt(ml) + ' ML');
+      case 'azitromicina':  // 10 mg/kg (1º dia), máx 500 mg
+        mg = Math.min(peso * 10, 500); ml = Math.max(1, arred(mg / (conc || 40), 0.5));
+        return linha.replace(reMl, mlTxt(ml) + ' ML');
+      case 'bactrim':       // TMP 8 mg/kg/dia ÷ 2, máx 160 mg TMP/dose
+        nd = lerDosesDia(lu, 2); mg = Math.min(peso * 8 / nd, 160); ml = Math.max(1, arred(mg / (concTmp || 8), 0.5));
+        return linha.replace(reMl, mlTxt(ml) + ' ML');
+      case 'loratadina':
+        return linha.replace(reMl, (peso <= 30 ? 5 : 10) + ' ML');
     }
     return linha;
   });
@@ -7783,7 +8264,7 @@ function enviarTodasParaMinhas() {
     if (typeof renderCustom === 'function') renderCustom();
     buildCatsMinhas();
     renderMinhas();
-    alert('✅ ' + n + ' conduta(s) enviada(s) para Minhas!');
+    toast('✅ ' + n + ' conduta(s) enviada(s) para Minhas!');
   });
 }
 
@@ -7797,40 +8278,38 @@ function saveEditFormToMinhas(id) {
     if (!title || !rx) { alert('Preencha título e prescrição.'); return; }
     salvarCondutaMinhas(id, title, cat, rx, emoji);
     document.getElementById('editor-form-area').innerHTML = '';
-    alert('✅ Salvo em Minhas na categoria "' + cat + '"!');
+    toast('✅ Salvo em Minhas na categoria "' + cat + '"!');
   });
 }
 
 
 
 function deleteMinhasExtra(id) {
-  if (!confirm('Remover esta conduta de Minhas?')) return;
   var active = getActiveUser();
-  var removed = false;
-  // 1. Se um dependente está ativo, tenta remover das condutas próprias dele primeiro
   if (active !== 'principal') {
     var key = minhasKey(active);
     var ex = readExtras(key);
-    var b0 = ex.length;
-    ex = ex.filter(function(e) { return e.id !== id; });
-    if (ex.length !== b0) { localStorage.setItem(key, JSON.stringify(ex)); removed = true; }
+    var proprias = ex.some(function(e) { return e.id === id; });
+    var noEditor = CUSTOM.some(function(c) { return c.id === id; });
+    if (!proprias && !noEditor) { toast('Esta conduta é do Principal — só ele pode excluir.', 'err'); return; }
+    if (!confirm('Remover esta conduta de Minhas?')) return;
+    localStorage.setItem(key, JSON.stringify(ex.filter(function(e) { return e.id !== id; })));
+    if (noEditor) { CUSTOM = CUSTOM.filter(function(c) { return c.id !== id; }); saveCustomLocal(); renderCustom(); }
+    else touchDep(active);
+    buildCatsMinhas(); renderMinhas();
+    toast('🗑️ Removida', 'ok');
+    return;
   }
-  // 2. Caso contrário (ou se não achou), remove do Principal + CUSTOM + nuvem
-  if (!removed) {
-    var extras = readExtras('plantao_minhas_extra');
-    extras = extras.filter(function(e) { return e.id !== id; });
-    localStorage.setItem('plantao_minhas_extra', JSON.stringify(extras));
-    var hadCustom = false;
-    if (typeof CUSTOM !== 'undefined') {
-      var before = CUSTOM.length;
-      CUSTOM = CUSTOM.filter(function(c) { return c.id !== id; });
-      hadCustom = CUSTOM.length !== before;
-      if (hadCustom) { saveCustomLocal(); if (typeof renderCustom === 'function') renderCustom(); }
-    }
-    if (hadCustom && typeof deleteCustomCloud === 'function') deleteCustomCloud(id);
-  }
-  buildCatsMinhas();
-  renderMinhas();
+  pedirSenha(function() {
+    if (!confirm('Remover esta conduta de Minhas? (some em todos os PCs)')) return;
+    localStorage.setItem('plantao_minhas_extra', JSON.stringify(readExtras('plantao_minhas_extra').filter(function(e) { return e.id !== id; })));
+    var before = CUSTOM.length;
+    CUSTOM = CUSTOM.filter(function(c) { return c.id !== id; });
+    if (CUSTOM.length !== before) { saveCustomLocal(); renderCustom(); }
+    deleteCustomCloud(id);
+    buildCatsMinhas(); renderMinhas();
+    toast('🗑️ Removida', 'ok');
+  });
 }
 
 // =================== IOT SEQUÊNCIA RÁPIDA ===================
@@ -7867,8 +8346,8 @@ function calcIOT() {
     opioTxt = row('1', 'Fentanil', d1+'-'+d2+'mcg', '', m1+'-'+m2, 'Amp 50mcg/mL (10mL=500mcg)', 'Durante pré-oxigenação, EV lento');
   } else if (opio === 'alfentanil') {
     var d1 = (peso*10).toFixed(0), d2 = (peso*30).toFixed(0);
-    var m1 = (d1/55.4).toFixed(1), m2 = (d2/55.4).toFixed(1);
-    opioTxt = row('1', 'Alfentanila', d1+'-'+d2+'mcg', '', m1+'-'+m2, 'Amp 55,4mcg/mL', 'EV bolus lento');
+    var m1 = (d1/500).toFixed(2), m2 = (d2/500).toFixed(2);
+    opioTxt = row('1', 'Alfentanila', d1+'-'+d2+'mcg', '', m1+'-'+m2, 'Amp 0,5mg/mL = 500mcg/mL (Rapifen® 0,544mg/mL) — conferir ampola', 'EV bolus lento');
   } else {
     var d1 = (peso*0.5).toFixed(1), d2 = (peso*1).toFixed(1);
     var m1 = (d1/50).toFixed(2), m2 = (d2/50).toFixed(2);
@@ -7941,7 +8420,8 @@ function initDrag(container, arr, onReorder) {
     });
     item.addEventListener('drop', function(e) {
       e.preventDefault();
-      if (item === dragSrc) return;
+      item.classList.remove('drag-over');
+      if (!dragSrc || item === dragSrc) return;
       var fromIdx = parseInt(dragSrc.getAttribute('data-idx'));
       var toIdx = parseInt(item.getAttribute('data-idx'));
       // Reordenar array
@@ -7963,7 +8443,7 @@ function renderCustomAnamBtns() {
   bar.innerHTML = ANAM_MODELS.map((m, i) =>
     `<div class="draggable-item" draggable="true" data-idx="${i}" style="display:flex;align-items:center;gap:2px;">
       <span style="color:var(--txt-4);font-size:12px;cursor:grab;padding:0 4px;" title="Arrastar">⠿</span>
-      <button class="anam-btn" data-cid="${m.id}" data-action="open">${m.name}</button>
+      <button class="anam-btn" data-cid="${m.id}" data-action="open">${escapeHtml(m.name)}</button>
       <button style="background:none;border:none;color:var(--pulse);cursor:pointer;font-size:14px;padding:0 4px;" data-cid="${m.id}" data-action="del" title="Excluir">✕</button>
     </div>`
   ).join('');
@@ -7977,11 +8457,12 @@ function renderCustomAnamBtns() {
     ANAM_MODELS = newArr;
     localStorage.setItem('plantao_anam_models', JSON.stringify(ANAM_MODELS));
     renderCustomAnamBtns();
+    syncAnamToCloud();
   });
   boxes.innerHTML = ANAM_MODELS.map(m => `
     <div class="anam-box" id="anam-${m.id}">
       <button class="anam-copy" onclick="copyAnamCustom('${m.id}', this)">Copiar</button>
-${m.text}
+<div style="white-space:pre-wrap;">${escapeHtml(m.text)}</div>
     </div>
   `).join('');
 }
@@ -8030,6 +8511,7 @@ function deleteAnamModel(id) {
     ANAM_MODELS = ANAM_MODELS.filter(m => m.id !== id);
     localStorage.setItem('plantao_anam_models', JSON.stringify(ANAM_MODELS));
     renderCustomAnamBtns();
+    syncAnamToCloud();
   });
 }
 
@@ -8154,7 +8636,7 @@ function calcAsma() {
     row('3','Prednisolona VO (leve-moderada)',predDose.toFixed(0)+'mg',predMl+' mL','Susp 3mg/mL — 1-2mg/kg/dia, máx 40mg — manter 3-5 dias')+''+
     row('4','Hidrocortisona EV (grave)',hidroDose.toFixed(0)+'mg',hidroMl+' mL','Reconstituir 100mg/2mL=50mg/mL — EV lento — se não tolerar VO')+''+
     '<div style="font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:1px;color:var(--violet);margin:10px 0 6px;">GRAVE REFRATÁRIO</div>'+
-    row('5','MgSO4 EV',mgDose.toFixed(0)+'mg',mgMlDil+' mL (dil. 10mg/mL)','MgSO4 50% — diluir em SF → 10mg/mL — infundir em 20 min')+
+    row('5','MgSO4 EV',mgDose.toFixed(0)+'mg',mgMl+' mL de MgSO4 50%','Diluir em SF 0,9% até '+mgMlDil+' mL (solução a 10% = 100mg/mL) — infundir em 20 min')+
     '<div style="font-size:10px;color:var(--txt-4);margin-top:8px;">O2 para SatO2 ≥94%. SatO2 &lt;92% = crise grave. Monitorizar FC/FR/SpO2. Se não responder em 1h = UTI.</div>';
 }
 
@@ -8184,7 +8666,8 @@ function copiarEditado(id, btn) {
     setTimeout(function(){ btn.textContent = 'Copiar'; }, 1800);
   });
 }
-function imprimirEditado(id, title) {
+function imprimirEditado(id) {
+  var title = '';
   var ta = document.getElementById('edit-tmp-txt-' + id);
   if (!ta) return;
   var item = MINHAS.find(function(d){ return d.id === id; }) || getMinhasExtras().find(function(d){ return d.id === id; }) || {};
@@ -8219,8 +8702,11 @@ function initCalcLimparBtns() {
 // =================== LIMPAR SCORE ===================
 function limparScore(id) {
   document.querySelectorAll('#score-items-' + id + ' input[type="checkbox"]').forEach(function(cb){ cb.checked = false; });
+  document.querySelectorAll('#score-items-' + id + ' input.score-num').forEach(function(n){ n.value = ''; });
   var el = document.getElementById('result-' + id);
   if (el) { el.className = 'result'; el.innerHTML = '<strong>0</strong> pontos'; }
+  var sc = SCORES.find(function(x){ return x.id === id; });
+  if (sc && sc.fill) calcScore(id);
 }
 
 
@@ -8469,17 +8955,19 @@ function salvarItemFuturo(kind, texto) {
   var t = (texto || '').trim();
   if (!t) { alert('Escreva o item antes de salvar.'); return; }
   var lista = getSalvos(kind);
-  if (lista.indexOf(t) >= 0) { alert('Este item já está salvo.'); return; }
+  if (lista.indexOf(t) >= 0) { toast('Este item já está salvo.', 'info'); return; }
   lista.push(t);
   try { localStorage.setItem(keySalvos(kind), JSON.stringify(lista)); } catch(e) {}
+  kvTouch('int_salvos');
   renderSalvosPills();
-  alert('✅ Salvo! Agora aparece como botão em futuras prescrições.');
+  toast('⭐ Salvo — aparece em todos os seus PCs', 'ok');
 }
 function removerSalvo(kind, idx) {
   var lista = getSalvos(kind);
   if (!confirm('Remover "' + lista[idx] + '" dos salvos?')) return;
   lista.splice(idx, 1);
   try { localStorage.setItem(keySalvos(kind), JSON.stringify(lista)); } catch(e) {}
+  kvTouch('int_salvos');
   renderSalvosPills();
 }
 function renderSalvosPills() {
@@ -8730,6 +9218,125 @@ function printInternacao() {
   printViaIframe(css, corpo);
 }
 
+// =================== MODELOS DE PRESCRIÇÃO (internação) ===================
+var INT_EXCLUIR = ['int-nome', 'int-nasc', 'int-peso', 'int-diag', 'int-alerg'];
+function getIntModelos() { return readExtras('plantao_int_modelos'); }
+function setIntModelos(l) { localStorage.setItem('plantao_int_modelos', JSON.stringify(l)); kvTouch('int_modelos'); renderIntModelos(); }
+function capturarEstadoInternacao() {
+  var sec = document.getElementById('section-internacao');
+  var st = { v: 1, f: {}, cls: {}, arr: {} };
+  sec.querySelectorAll('input[id], select[id], textarea[id]').forEach(function(el) {
+    if (INT_EXCLUIR.indexOf(el.id) >= 0) return;
+    st.f[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  ['int-cuidado', 'int-lab', 'int-img'].forEach(function(c) {
+    st.cls[c] = Array.from(sec.querySelectorAll('.' + c + ':checked')).map(function(x) { return x.value; });
+  });
+  st.arr = {
+    atb: _intATBs.slice(), extra: _intExtras.slice(), lab: _intLabExtras.slice(), img: _intImgExtras.slice(),
+    ins: _intInsulina.map(function(r) { return [r[0], r[1]]; })
+  };
+  return st;
+}
+function aplicarEstadoInternacao(st) {
+  if (!st) return;
+  var sec = document.getElementById('section-internacao');
+  Object.keys(st.f || {}).forEach(function(id) {
+    if (INT_EXCLUIR.indexOf(id) >= 0) return;
+    var el = document.getElementById(id);
+    if (!el || !sec.contains(el)) return;
+    if (el.type === 'checkbox') el.checked = !!st.f[id]; else el.value = st.f[id];
+  });
+  ['int-cuidado', 'int-lab', 'int-img'].forEach(function(c) {
+    var lista = (st.cls && st.cls[c]) || [];
+    sec.querySelectorAll('.' + c).forEach(function(cb) { cb.checked = lista.indexOf(cb.value) >= 0; });
+  });
+  var a = st.arr || {};
+  _intATBs = (a.atb || []).slice(); _intExtras = (a.extra || []).slice();
+  _intLabExtras = (a.lab || []).slice(); _intImgExtras = (a.img || []).slice();
+  _intInsulina = (a.ins || []).map(function(r) { return [r[0], r[1]]; });
+  renderATBs(); renderExtras(); renderLabExtras(); renderImgExtras(); renderInsulinaRows();
+  var dx = document.getElementById('int-dextro');
+  document.getElementById('int-dextro-panel').style.display = dx && dx.checked ? 'block' : 'none';
+  if (dx && dx.checked && !_intInsulina.length) resetInsulinaRows();
+  toggleDietaLivre();
+  calcIntGotejo();
+}
+function resumoEstado(st) {
+  var a = st.arr || {}, n = 0;
+  ['int-dipirona', 'int-bromoprida', 'int-tramadol'].forEach(function(id) { if (st.f[id]) n++; });
+  var partes = [];
+  partes.push((n + (a.atb || []).length + (a.extra || []).length) + ' medicações/itens');
+  if (st.f['int-dextro']) partes.push('insulina');
+  var ex = ((st.cls['int-lab'] || []).length + (st.cls['int-img'] || []).length + (a.lab || []).length + (a.img || []).length);
+  if (ex) partes.push(ex + ' exames');
+  return partes.join(' · ');
+}
+async function salvarModeloInternacao() {
+  var st = capturarEstadoInternacao();
+  var nome = await askText('💾 Salvar modelo de prescrição', 'Nome do modelo', '',
+    'Vai salvar: <b>' + escapeHtml(resumoEstado(st)) + '</b>.<br>Dados do paciente não são salvos.', 'Salvar modelo');
+  if (!nome) return;
+  var lista = getIntModelos();
+  var ex = lista.find(function(m) { return (m.name || '').toLowerCase() === nome.toLowerCase(); });
+  if (ex) {
+    if (!confirm('Já existe o modelo "' + ex.name + '". Substituir?')) return;
+    ex.state = st; ex.ts = Date.now();
+  } else {
+    lista.push({ id: 'im_' + Date.now(), name: nome, ts: Date.now(), state: st });
+  }
+  setIntModelos(lista);
+  toast('✅ Modelo "' + nome + '" salvo', 'ok');
+}
+function carregarModeloInternacao(id) {
+  var m = getIntModelos().find(function(x) { return x.id === id; });
+  if (!m) return;
+  aplicarEstadoInternacao(m.state);
+  STATE.intModeloAtivo = id;
+  renderIntModelos();
+  toast('📋 Modelo "' + m.name + '" carregado', 'ok');
+}
+async function renomearModeloInternacao(id) {
+  var lista = getIntModelos(), m = lista.find(function(x) { return x.id === id; });
+  if (!m) return;
+  var nome = await askText('✎ Renomear modelo', 'Novo nome', m.name, '', 'Renomear');
+  if (!nome) return;
+  m.name = nome; m.ts = Date.now();
+  setIntModelos(lista);
+}
+function atualizarModeloInternacao(id) {
+  var lista = getIntModelos(), m = lista.find(function(x) { return x.id === id; });
+  if (!m || !confirm('Atualizar "' + m.name + '" com a prescrição que está na tela agora?')) return;
+  m.state = capturarEstadoInternacao(); m.ts = Date.now();
+  setIntModelos(lista);
+  toast('✅ Modelo atualizado', 'ok');
+}
+function excluirModeloInternacao(id) {
+  var lista = getIntModelos(), m = lista.find(function(x) { return x.id === id; });
+  if (!m || !confirm('Excluir o modelo "' + m.name + '"?')) return;
+  setIntModelos(lista.filter(function(x) { return x.id !== id; }));
+  if (STATE.intModeloAtivo === id) STATE.intModeloAtivo = null;
+  toast('🗑️ Modelo excluído', 'ok');
+}
+function renderIntModelos() {
+  var el = document.getElementById('int-modelos-list');
+  if (!el) return;
+  var lista = getIntModelos();
+  if (!lista.length) {
+    el.innerHTML = '<div class="int-modelos-empty">Nenhum modelo ainda. Monte a prescrição abaixo e toque em <b>💾 Salvar atual como modelo</b>.</div>';
+    return;
+  }
+  el.innerHTML = lista.map(function(m) {
+    var on = STATE.intModeloAtivo === m.id ? ' on' : '';
+    return '<div class="int-modelo' + on + '">' +
+      '<button type="button" class="im-load" onclick="carregarModeloInternacao(\'' + m.id + '\')" title="Carregar">' + escapeHtml(m.name) + '</button>' +
+      '<button type="button" class="im-ico" onclick="atualizarModeloInternacao(\'' + m.id + '\')" title="Atualizar com a tela atual">⟳</button>' +
+      '<button type="button" class="im-ico" onclick="renomearModeloInternacao(\'' + m.id + '\')" title="Renomear">✎</button>' +
+      '<button type="button" class="im-ico im-del" onclick="excluirModeloInternacao(\'' + m.id + '\')" title="Excluir">✕</button>' +
+    '</div>';
+  }).join('');
+}
+
 // ====== MODELO SANTA CASA DE MISERICÓRDIA DE MONTE ALTO ======
 function printInternacaoSantaCasa(perfil, nome, nasc, peso, diag, alerg, dataHoje, horaAgora, linhas) {
   var css =
@@ -8823,6 +9430,8 @@ function limparInternacao() {
   document.querySelectorAll('.int-cuidado').forEach(function(cb) {
     cb.checked = ['SSVV 6/6h','Controle de débito hídrico','Decúbito elevado 30°','Acesso venoso pérvio','Avisar médico se: FC>100, FR>20, SpO2<94%, PA<90x60 ou febre'].indexOf(cb.value) >= 0;
   });
+  STATE.intModeloAtivo = null;
+  renderIntModelos();
   _intATBs = [];
   _intExtras = [];
   _intInsulina = [];
@@ -8840,9 +9449,6 @@ function limparInternacao() {
 loadHist();
 loadPerfil();
 loadCustom();
-carregarUsuariosDaNuvem();
-loadAnamFromCloud();
-loadCondutaFromCloud();
 // Seção Minhas
 buildCats();
 renderList();
@@ -8852,6 +9458,7 @@ renderUserExames();
 buildCatsMinhas();
 renderMinhas();
 renderSalvosPills();
+renderIntModelos();
 renderCustom();
 renderCustomAnamBtns();
 renderCondutaModelBtns();
@@ -8861,6 +9468,10 @@ renderRx();
 // Seção Pediatria
 buildCatsPed();
 renderPed();
+// Barra de ações da internação fica fixa no rodapé (fora do painel)
+(function() { var bar = document.querySelector('.int-actionbar'); if (bar) document.body.appendChild(bar); })();
+// Nuvem
+startSync();
 // =================== DRAG CALCULADORAS ===================
 (function initCalcDrag() {
   var grid = document.querySelector('#section-calc .calc-grid');
@@ -8881,7 +9492,9 @@ renderPed();
     p.classList.add('draggable-item');
     p.style.cursor = 'grab';
   });
-  initDrag(grid, panels, function() {
+  initDrag(grid, panels, function(arr) {
+    // aplica a nova ordem no DOM e renumera
+    arr.forEach(function(p, i) { grid.appendChild(p); p.setAttribute('data-idx', i); });
     var newOrder = Array.from(grid.querySelectorAll('.panel')).map(function(p) {
       return p.querySelector('h2') ? p.querySelector('h2').textContent.trim() : '';
     });
@@ -8928,8 +9541,10 @@ renderPed();
     tab.addEventListener('drop', function(e) {
       e.preventDefault();
       tab.style.outline = '';
-      if (tab === tabBar._dragTab) return;
-      tabBar.insertBefore(tabBar._dragTab, tab);
+      var src = tabBar._dragTab;
+      if (!src || tab === src) return;
+      var all = Array.from(tabBar.querySelectorAll('.tab'));
+      if (all.indexOf(src) < all.indexOf(tab)) tabBar.insertBefore(src, tab.nextSibling); else tabBar.insertBefore(src, tab);
       var newOrder = Array.from(tabBar.querySelectorAll('.tab')).map(function(t){ return t.dataset.section; });
       localStorage.setItem('plantao_tabs_order', JSON.stringify(newOrder));
     });
